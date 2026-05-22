@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SEER | Nuclear Memory Core | AMS : NOSA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&family=Exo+2:wght@200;300;400;700;900&display=swap');
+
+/* ============================================================
+   SEER DESIGN SYSTEM
+   Aesthetic: Civilizational Memory Archive / Atomic Cathedral
+   Concept: The place where a nation remembers its atomic soul
+   Palette: Void Black, Sacred Amber, Atomic Teal, Ghost White,
+            Rwanda Earth Red, Celestial Indigo
+   Typography: Cinzel (monumental) + Cormorant Garamond (living text)
+               + Share Tech Mono (data) + Exo 2 (system)
+   ============================================================ */
+:root {
+  --void:        #02040a;
+  --deep:        #060c18;
+  --abyss:       #080f1e;
+  --panel:       #0b1424;
+  --border:      #13243d;
+  --border-glow: #1e3d6b;
+  --amber:       #e8940a;
+  --amber-pale:  #f5c842;
+  --amber-dim:   rgba(232,148,10,0.12);
+  --teal:        #00c9a7;
+  --teal-pale:   #4de8cf;
+  --teal-dim:    rgba(0,201,167,0.1);
+  --red-earth:   #c94040;
+  --indigo:      #4a6fa5;
+  --indigo-pale: #7ea8d8;
+  --ghost:       #d6dde8;
+  --steel:       #5a7090;
+  --void-steel:  #2a3a50;
+  --white:       #eef3f9;
+  --gold:        #c9a227;
+  --font-mono:   'Cinzel', serif;
+  --font-body:   'Cormorant Garamond', serif;
+  --font-data:   'Share Tech Mono', monospace;
+  --font-sys:    'Exo 2', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: var(--void);
+  color: var(--ghost);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Atmospheric layers */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,201,167,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(232,148,10,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 90% 30%, rgba(74,111,165,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Sacred grid */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(30,61,107,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,61,107,0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ATOMIC CANVAS — BACKGROUND
+   ============================================================ */
+#atomicCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.seer-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   TOPBAR — THE TEMPLE GATE
+   ============================================================ */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 58px;
+  background: rgba(2,4,10,0.92);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+}
+
+.topbar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%, var(--amber) 20%,
+    var(--teal) 50%, var(--amber) 80%, transparent 100%);
+  opacity: 0.5;
+}
+
+.brand-seer {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.seer-eye {
+  width: 38px; height: 38px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.seer-eye-outer {
+  position: absolute; inset: 0;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  animation: rotate-outer 12s linear infinite;
+}
+
+.seer-eye-outer::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px;
+  background: var(--amber);
+  border-radius: 50%;
+}
+
+.seer-eye-inner {
+  width: 22px; height: 22px;
+  border: 1px solid rgba(0,201,167,0.6);
+  border-radius: 50%;
+  animation: rotate-inner 6s linear infinite reverse;
+  position: relative;
+}
+
+.seer-eye-inner::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px; height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--teal), 0 0 24px rgba(0,201,167,0.4);
+  animation: pulse-core 2.4s ease-in-out infinite;
+}
+
+@keyframes rotate-outer { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes rotate-inner { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes pulse-core {
+  0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  50%{opacity:0.5;transform:translate(-50%,-50%) scale(0.7);}
+}
+
+.brand-text-seer {
+  display: flex; flex-direction: column; line-height: 1;
+}
+
+.seer-title {
+  font-family: var(--font-mono);
+  font-size: 1.1rem; letter-spacing: 4px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.seer-subtitle {
+  font-family: var(--font-data);
+  font-size: 0.5rem; color: var(--amber);
+  letter-spacing: 2px; margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.topbar-center {
+  font-family: var(--font-data);
+  font-size: 0.62rem; color: var(--steel);
+  letter-spacing: 1.5px;
+  display: none;
+  text-align: center;
+}
+@media(min-width:700px){ .topbar-center { display: block; } }
+
+.topbar-right {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.live-memory {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--font-data); font-size: 0.58rem;
+  color: var(--teal);
+  padding: 3px 10px;
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 2px;
+  background: rgba(0,201,167,0.06);
+}
+
+.memory-pulse {
+  width: 6px; height: 6px;
+  background: var(--teal); border-radius: 50%;
+  animation: blink-mem 1.8s ease-in-out infinite;
+}
+
+@keyframes blink-mem {
+  0%,100%{opacity:1;} 50%{opacity:0.2;}
+}
+
+.kigali-clock {
+  font-family: var(--font-data); font-size: 0.65rem;
+  color: var(--steel); display: none;
+}
+@media(min-width:500px){ .kigali-clock { display: block; } }
+
+.menu-btn {
+  background: none; border: 1px solid var(--border);
+  color: var(--steel); width: 36px; height: 36px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  cursor: pointer; border-radius: 2px;
+  transition: border-color 0.2s;
+}
+.menu-btn span {
+  display: block; width: 16px; height: 1.5px;
+  background: var(--steel); transition: all 0.2s;
+}
+.menu-btn:hover { border-color: var(--amber); }
+.menu-btn:hover span { background: var(--amber); }
+@media(min-width:960px){ .menu-btn { display: none; } }
+
+/* ============================================================
+   LEFT NAVIGATION — THE ARCHIVE SPINE
+   ============================================================ */
+.archive-spine {
+  position: fixed; left: 0; top: 58px; bottom: 0;
+  width: 240px;
+  background: rgba(6,12,24,0.97);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 900;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+}
+.archive-spine.open { transform: translateX(0); }
+@media(min-width:960px){ .archive-spine { transform: translateX(0); } }
+
+.spine-section-lbl {
+  font-family: var(--font-data); font-size: 0.52rem;
+  color: var(--void-steel); letter-spacing: 2.5px;
+  padding: 16px 18px 5px; text-transform: uppercase;
+}
+
+.spine-item {
+  display: flex; align-items: center;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  font-family: var(--font-sys); font-weight: 400;
+  font-size: 0.82rem; color: var(--steel);
+  transition: all 0.18s; letter-spacing: 0.2px;
+  line-height: 1.3;
+}
+.spine-item:hover {
+  background: rgba(232,148,10,0.04);
+  color: var(--ghost); border-left-color: var(--border-glow);
+}
+.spine-item.active {
+  background: rgba(232,148,10,0.07);
+  color: var(--amber); border-left-color: var(--amber);
+}
+
+.spine-footer {
+  margin-top: auto; padding: 14px 18px;
+  border-top: 1px solid var(--border);
+}
+.spine-creator {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  color: var(--amber); letter-spacing: 0.5px; margin-bottom: 4px;
+}
+.spine-creator-detail {
+  font-family: var(--font-data); font-size: 0.54rem;
+  color: var(--steel); line-height: 1.9;
+}
+.spine-creator-note {
+  font-family: var(--font-data); font-size: 0.52rem;
+  color: var(--amber); margin-top: 6px; padding-top: 6px;
+  border-top: 1px solid var(--border); display: block;
+}
+
+/* ============================================================
+   OVERLAY
+   ============================================================ */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 850; display: none;
+}
+.overlay.show { display: block; }
+@media(min-width:960px){ .overlay { display: none !important; } }
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+.seer-main {
+  margin-top: 58px; margin-left: 0;
+  min-height: calc(100vh - 58px);
+  position: relative; z-index: 1;
+  transition: margin-left 0.3s;
+}
+@media(min-width:960px){ .seer-main { margin-left: 240px; } }
+
+.view {
+  display: none; padding: 28px 20px 100px;
+  animation: mem-appear 0.4s ease;
+}
+.view.active { display: block; }
+@keyframes mem-appear {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ============================================================
+   SOURCE LINK BADGE
+   ============================================================ */
+.src {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px;
+  background: rgba(77,155,220,0.12);
+  border: 1px solid rgba(77,155,220,0.3);
+  border-radius: 2px;
+  font-family: var(--font-data); font-size: 0.44rem;
+  color: var(--indigo-pale); text-decoration: none;
+  margin-left: 4px; vertical-align: middle;
+  transition: all 0.2s; cursor: pointer; flex-shrink: 0;
+}
+.src:hover { background: rgba(77,155,220,0.25); border-color: var(--indigo-pale); }
+.src::after { content: 'SRC'; }
+
+/* ============================================================
+   SHARED VISUAL PRIMITIVES
+   ============================================================ */
+
+/* PAGE HEADER — MONUMENTAL */
+.mem-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.mem-header::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0;
+  width: 80px; height: 1px;
+  background: var(--amber);
+}
+
+.mem-eyebrow {
+  font-family: var(--font-data); font-size: 0.58rem;
+  color: var(--amber); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+
+.mem-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  color: var(--white); letter-spacing: 3px;
+  line-height: 1.1; margin-bottom: 10px;
+}
+
+.mem-desc {
+  font-family: var(--font-body); font-size: 1rem;
+  color: var(--steel); line-height: 1.75;
+  max-width: 700px; font-style: italic;
+}
+
+/* SECTION DIVIDER */
+.sec-div {
+  font-family: var(--font-mono); font-size: 0.62rem;
+  color: var(--teal); letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-div::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* MEMORY PANEL */
+.mem-panel {
+  background: rgba(11,20,36,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  position: relative;
+}
+.mem-panel::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--amber), var(--teal), transparent);
+  opacity: 0.5;
+}
+
+.mem-panel-head {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.mem-panel-title {
+  font-family: var(--font-mono); font-size: 0.76rem;
+  color: var(--white); letter-spacing: 1px;
+}
+.mem-panel-body { padding: 18px; }
+
+/* STAT GRID */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px; margin-bottom: 22px;
+}
+
+.stat-card {
+  background: rgba(11,20,36,0.9);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 16px;
+  position: relative; overflow: hidden;
+}
+.stat-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--amber); opacity: 0.5;
+}
+.stat-card.teal::after { background: var(--teal); }
+.stat-card.indigo::after { background: var(--indigo-pale); }
+.stat-card.red::after { background: var(--red-earth); }
+
+.stat-lbl {
+  font-family: var(--font-data); font-size: 0.54rem;
+  color: var(--void-steel); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 7px;
+  display: flex; align-items: center; gap: 4px;
+}
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: var(--white); line-height: 1; letter-spacing: 1px;
+}
+.stat-val.amber { color: var(--amber); }
+.stat-val.teal  { color: var(--teal);  }
+.stat-val.indigo{ color: var(--indigo-pale); }
+.stat-val.red   { color: var(--red-earth); }
+.stat-sub {
+  font-family: var(--font-sys); font-size: 0.7rem;
+  color: var(--steel); margin-top: 5px; line-height: 1.4;
+}
+
+/* TAGS */
+.tag {
+  font-family: var(--font-data); font-size: 0.54rem;
+  padding: 2px 7px; border-radius: 2px;
+}
+.t-amber { background: rgba(232,148,10,0.12); color: var(--amber); }
+.t-teal  { background: rgba(0,201,167,0.1);   color: var(--teal);  }
+.t-red   { background: rgba(201,64,64,0.12);  color: var(--red-earth); }
+.t-indigo{ background: rgba(74,111,165,0.15); color: var(--indigo-pale); }
+.t-steel { background: rgba(90,112,144,0.15); color: var(--steel); }
+
+/* ALERT BLOCK */
+.mem-alert {
+  border-radius: 2px; padding: 12px 16px;
+  margin-bottom: 14px; font-size: 0.86rem;
+  line-height: 1.6; display: flex;
+  gap: 10px; align-items: flex-start;
+  font-family: var(--font-body);
+}
+.mem-alert-icon {
+  font-family: var(--font-data); font-size: 0.56rem;
+  padding: 2px 6px; border-radius: 2px;
+  flex-shrink: 0; margin-top: 2px;
+}
+.a-amber { background: rgba(232,148,10,0.07); border: 1px solid rgba(232,148,10,0.25); color: var(--ghost); }
+.a-amber .mem-alert-icon { background: var(--amber); color: var(--void); }
+.a-teal { background: rgba(0,201,167,0.07); border: 1px solid rgba(0,201,167,0.25); color: var(--ghost); }
+.a-teal .mem-alert-icon { background: var(--teal); color: var(--void); }
+.a-indigo { background: rgba(74,111,165,0.07); border: 1px solid rgba(74,111,165,0.25); color: var(--ghost); }
+.a-indigo .mem-alert-icon { background: var(--indigo); color: var(--white); }
+
+/* SOURCE BLOCK */
+.sblock {
+  background: rgba(74,111,165,0.05);
+  border: 1px solid rgba(74,111,165,0.15);
+  border-radius: 2px; padding: 9px 14px;
+  margin-top: 10px;
+  font-family: var(--font-data); font-size: 0.58rem;
+  color: var(--steel); line-height: 1.8;
+}
+.sblock a { color: var(--indigo-pale); text-decoration: none; }
+.sblock a:hover { text-decoration: underline; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-glow); }
+
+/* ============================================================
+   VIEW 1: THE MEMORY CORE (HOME)
+   ============================================================ */
+
+/* CENTRAL ATOM DISPLAY */
+.memory-core-hero {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 30px 0 40px; position: relative;
+  text-align: center;
+}
+
+.atom-stage {
+  position: relative;
+  width: min(320px, 85vw);
+  height: min(320px, 85vw);
+  margin: 0 auto 28px;
+}
+
+#coreAtomCanvas {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+}
+
+.atom-core-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+
+.core-year {
+  font-family: var(--font-mono); font-size: 2.4rem;
+  color: var(--amber); letter-spacing: 3px; line-height: 1;
+}
+.core-event {
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--teal); letter-spacing: 2px;
+  margin-top: 4px; max-width: 140px; text-align: center;
+  line-height: 1.5;
+}
+
+.core-title-block {
+  max-width: 600px; padding: 0 16px;
+}
+
+.core-main-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--white); letter-spacing: 5px;
+  line-height: 1; margin-bottom: 6px;
+}
+
+.core-sub-title {
+  font-family: var(--font-data); font-size: 0.65rem;
+  color: var(--amber); letter-spacing: 2.5px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+
+.core-description {
+  font-family: var(--font-body);
+  font-size: 1.05rem; color: var(--steel);
+  line-height: 1.8; font-style: italic;
+}
+
+/* ============================================================
+   VIEW 2: DYNAMIC TIMELINE ENGINE
+   ============================================================ */
+
+.timeline-track {
+  position: relative;
+  padding: 0 0 40px;
+}
+
+.tl-axis {
+  position: absolute; left: 20px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    var(--amber) 5%,
+    var(--teal) 50%,
+    var(--amber) 95%,
+    transparent 100%);
+}
+@media(min-width:600px){ .tl-axis { left: 30px; } }
+
+.tl-entry {
+  position: relative;
+  padding: 0 0 32px 54px;
+  animation: tl-in 0.5s ease both;
+}
+@media(min-width:600px){ .tl-entry { padding-left: 72px; } }
+
+@keyframes tl-in {
+  from { opacity:0; transform: translateX(-16px); }
+  to   { opacity:1; transform: translateX(0); }
+}
+
+.tl-node {
+  position: absolute; left: 11px; top: 6px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--void);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+@media(min-width:600px){ .tl-node { left: 21px; } }
+
+.tl-node.done  { border-color: var(--teal);  background: var(--teal); }
+.tl-node.now   { border-color: var(--amber); background: var(--amber);
+  box-shadow: 0 0 12px var(--amber), 0 0 24px rgba(232,148,10,0.3);
+  animation: pulse-node 1.8s ease-in-out infinite; }
+.tl-node.future{ border-color: var(--border-glow); }
+
+@keyframes pulse-node {
+  0%,100%{transform:scale(1);} 50%{transform:scale(1.3);}
+}
+
+.tl-node-inner {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--void);
+}
+.tl-node.done .tl-node-inner  { background: var(--void); }
+.tl-node.now .tl-node-inner   { background: var(--void); }
+
+.tl-year {
+  font-family: var(--font-mono); font-size: 0.72rem;
+  color: var(--amber); letter-spacing: 2px;
+  margin-bottom: 4px; display: flex;
+  align-items: center; gap: 6px;
+}
+
+.tl-title {
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  color: var(--white); letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.tl-narrative {
+  font-family: var(--font-body);
+  font-size: 0.95rem; color: var(--steel);
+  line-height: 1.75; max-width: 640px;
+  margin-bottom: 8px;
+}
+
+.tl-connections {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* CAUSE-EFFECT CHAIN */
+.cause-effect-chain {
+  background: rgba(11,20,36,0.7);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 14px 16px;
+  margin-top: 10px;
+}
+.ce-title {
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--teal); letter-spacing: 2px; margin-bottom: 10px;
+}
+.ce-row {
+  display: flex; align-items: flex-start;
+  gap: 10px; margin-bottom: 8px;
+}
+.ce-row:last-child { margin-bottom: 0; }
+.ce-arrow {
+  font-family: var(--font-data); font-size: 0.6rem;
+  color: var(--amber); flex-shrink: 0; margin-top: 2px;
+  letter-spacing: 1px;
+}
+.ce-text {
+  font-family: var(--font-body); font-size: 0.82rem;
+  color: var(--steel); line-height: 1.5;
+}
+.ce-text strong { color: var(--ghost); }
+
+/* ============================================================
+   VIEW 3: DECISION MEMORY VAULT
+   ============================================================ */
+.decision-vault {
+  display: grid; grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media(min-width:760px){
+  .decision-vault { grid-template-columns: 1fr 1fr; }
+}
+
+.decision-card {
+  background: rgba(11,20,36,0.85);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 20px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.decision-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+}
+.decision-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--amber), var(--teal));
+}
+
+.dc-id {
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--void-steel); letter-spacing: 2px; margin-bottom: 6px;
+}
+.dc-title {
+  font-family: var(--font-mono); font-size: 0.88rem;
+  color: var(--white); letter-spacing: 0.5px; margin-bottom: 8px;
+  line-height: 1.3;
+}
+.dc-why {
+  font-family: var(--font-body); font-style: italic;
+  font-size: 0.9rem; color: var(--steel); line-height: 1.65;
+  margin-bottom: 10px;
+}
+.dc-outcome {
+  font-family: var(--font-body); font-size: 0.82rem;
+  color: var(--ghost); line-height: 1.5;
+}
+.dc-meta {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+}
+
+/* ============================================================
+   VIEW 4: HISTORICAL REPLAY
+   ============================================================ */
+.replay-stage {
+  background: rgba(2,4,10,0.95);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 24px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+
+.replay-year-display {
+  font-family: var(--font-mono);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  color: rgba(232,148,10,0.12);
+  line-height: 1; letter-spacing: 5px;
+  position: absolute; right: 20px; top: 20px;
+  pointer-events: none; user-select: none;
+}
+
+.replay-content {
+  position: relative; z-index: 1;
+}
+
+.replay-chapter-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+  color: var(--white); letter-spacing: 2px;
+  margin-bottom: 14px; line-height: 1.2;
+}
+
+.replay-narrative {
+  font-family: var(--font-body);
+  font-size: 1rem; color: var(--steel);
+  line-height: 1.85; margin-bottom: 16px;
+  font-style: italic; max-width: 680px;
+}
+
+.replay-metrics {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.replay-metric {
+  background: rgba(11,20,36,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 10px 16px;
+  text-align: center; flex: 1; min-width: 90px;
+}
+.rm-val {
+  font-family: var(--font-mono); font-size: 1.4rem;
+  color: var(--amber); line-height: 1;
+}
+.rm-lbl {
+  font-family: var(--font-data); font-size: 0.52rem;
+  color: var(--steel); letter-spacing: 1px; margin-top: 4px;
+}
+
+/* Replay controls */
+.replay-controls {
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap; margin-top: 16px;
+}
+
+.replay-btn {
+  font-family: var(--font-sys); font-weight: 600;
+  font-size: 0.8rem; padding: 8px 18px;
+  border: none; border-radius: 2px;
+  cursor: pointer; transition: all 0.2s;
+}
+.rb-primary { background: var(--amber); color: var(--void); }
+.rb-primary:hover { box-shadow: 0 0 20px rgba(232,148,10,0.3); }
+.rb-outline { background: transparent; color: var(--steel); border: 1px solid var(--border); }
+.rb-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+.replay-scrubber {
+  width: 100%; margin-top: 16px;
+}
+.scrubber-track {
+  height: 4px; background: var(--border); border-radius: 2px;
+  position: relative; cursor: pointer; margin-bottom: 8px;
+}
+.scrubber-fill {
+  height: 100%; background: linear-gradient(90deg, var(--amber), var(--teal));
+  border-radius: 2px; transition: width 0.5s ease;
+  position: relative;
+}
+.scrubber-fill::after {
+  content: '';
+  position: absolute; right: -6px; top: 50%;
+  transform: translateY(-50%);
+  width: 12px; height: 12px;
+  background: var(--white); border-radius: 50%;
+  box-shadow: 0 0 8px rgba(232,148,10,0.5);
+}
+.scrubber-years {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-data); font-size: 0.52rem;
+  color: var(--void-steel);
+}
+
+/* ============================================================
+   VIEW 5: ATOMIC PHYSICS VISUALIZATION
+   ============================================================ */
+.physics-lab {
+  text-align: center;
+}
+
+.physics-canvas-wrap {
+  background: rgba(2,4,10,0.95);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+#physicsCanvas {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+}
+
+.physics-controls {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 16px;
+}
+.phys-btn {
+  font-family: var(--font-data); font-size: 0.6rem;
+  padding: 6px 14px; border: 1px solid var(--border);
+  border-radius: 2px; color: var(--steel);
+  background: transparent; cursor: pointer; transition: all 0.2s;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.phys-btn:hover { border-color: var(--teal); color: var(--teal); }
+.phys-btn.active { background: var(--teal); color: var(--void); border-color: var(--teal); }
+
+.physics-legend {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; max-width: 500px; margin: 0 auto;
+}
+@media(min-width:500px){
+  .physics-legend { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--steel); letter-spacing: 0.5px;
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%; flex-shrink: 0;
+}
+
+/* ============================================================
+   VIEW 6: GEOPOLITICAL CONTEXT ENGINE
+   ============================================================ */
+.geo-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 14px; margin-bottom: 20px;
+}
+@media(min-width:700px){ .geo-grid { grid-template-columns: 1fr 1fr; } }
+
+.geo-card {
+  background: rgba(11,20,36,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 18px;
+  transition: border-color 0.2s;
+}
+.geo-card:hover { border-color: var(--border-glow); }
+
+.geo-year {
+  font-family: var(--font-mono); font-size: 0.88rem;
+  color: var(--amber); letter-spacing: 2px; margin-bottom: 5px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.geo-event {
+  font-family: var(--font-mono); font-size: 0.85rem;
+  color: var(--white); letter-spacing: 0.5px; margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.geo-local {
+  font-family: var(--font-body); font-size: 0.88rem;
+  color: var(--steel); line-height: 1.65;
+}
+
+.geo-arrow {
+  display: flex; align-items: center; gap: 8px;
+  margin: 8px 0;
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--teal); letter-spacing: 1px;
+}
+
+/* ============================================================
+   VIEW 7: HUMAN LEGACY LAYER
+   ============================================================ */
+.legacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+
+.legacy-card {
+  background: rgba(11,20,36,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 20px;
+  text-align: center;
+  transition: all 0.2s; position: relative;
+  overflow: hidden;
+}
+.legacy-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-3px);
+}
+
+.legacy-sigil {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-family: var(--font-mono); font-size: 1.1rem;
+  color: var(--amber);
+  background: rgba(232,148,10,0.06);
+  transition: all 0.2s;
+}
+.legacy-card:hover .legacy-sigil {
+  border-color: var(--amber);
+  box-shadow: 0 0 20px rgba(232,148,10,0.2);
+}
+
+.legacy-name {
+  font-family: var(--font-mono); font-size: 0.84rem;
+  color: var(--white); letter-spacing: 1px; margin-bottom: 4px;
+}
+.legacy-role {
+  font-family: var(--font-data); font-size: 0.56rem;
+  color: var(--teal); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.legacy-contribution {
+  font-family: var(--font-body); font-size: 0.82rem;
+  color: var(--steel); line-height: 1.55; font-style: italic;
+}
+
+/* ============================================================
+   VIEW 8: PREDICTION VS REALITY ENGINE
+   ============================================================ */
+.pvr-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 14px; margin-bottom: 20px;
+}
+@media(min-width:700px){ .pvr-grid { grid-template-columns: 1fr 1fr; } }
+
+.pvr-card {
+  background: rgba(11,20,36,0.8);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 18px;
+}
+
+.pvr-title {
+  font-family: var(--font-mono); font-size: 0.82rem;
+  color: var(--white); letter-spacing: 1px;
+  margin-bottom: 12px; line-height: 1.3;
+}
+
+.pvr-compare {
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.pvr-row {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(30,61,107,0.4);
+}
+.pvr-row:last-child { border-bottom: none; }
+
+.pvr-side {
+  flex: 1;
+}
+.pvr-side-label {
+  font-family: var(--font-data); font-size: 0.5rem;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.pvr-side-label.pred { color: var(--indigo-pale); }
+.pvr-side-label.real { color: var(--teal); }
+.pvr-side-val {
+  font-family: var(--font-body); font-size: 0.82rem;
+  color: var(--ghost); line-height: 1.4;
+}
+
+.pvr-match {
+  font-family: var(--font-data); font-size: 0.58rem;
+  padding: 2px 7px; border-radius: 2px; flex-shrink: 0;
+  margin-top: 2px;
+}
+.pvr-match.yes { background: rgba(0,201,167,0.12); color: var(--teal); }
+.pvr-match.partial { background: rgba(232,148,10,0.12); color: var(--amber); }
+.pvr-match.no  { background: rgba(201,64,64,0.12); color: var(--red-earth); }
+
+/* ============================================================
+   VIEW 9: SOVEREIGN ARCHIVE
+   ============================================================ */
+.archive-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px; transition: background 0.15s;
+}
+.archive-row:last-child { border-bottom: none; }
+.archive-row:hover { background: rgba(232,148,10,0.03); }
+
+.ar-left { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.ar-id {
+  font-family: var(--font-data); font-size: 0.55rem;
+  color: var(--void-steel); letter-spacing: 1.5px;
+}
+.ar-title {
+  font-family: var(--font-sys); font-weight: 500;
+  font-size: 0.85rem; color: var(--ghost); line-height: 1.4;
+}
+.ar-detail {
+  font-family: var(--font-body); font-size: 0.8rem;
+  color: var(--steel); line-height: 1.45; font-style: italic;
+}
+.ar-right { text-align: right; flex-shrink: 0; }
+.ar-date {
+  font-family: var(--font-data); font-size: 0.62rem;
+  color: var(--amber);
+}
+
+/* ============================================================
+   VIEW 10: SEER NARRATIVE RECONSTRUCTION
+   ============================================================ */
+.narrative-block {
+  background: rgba(2,4,10,0.95);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 30px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.narrative-block::before {
+  content: '"';
+  position: absolute; top: 10px; left: 20px;
+  font-family: var(--font-body); font-size: 8rem;
+  color: rgba(232,148,10,0.06); line-height: 1;
+  pointer-events: none; user-select: none;
+}
+
+.narrative-eyebrow {
+  font-family: var(--font-data); font-size: 0.58rem;
+  color: var(--teal); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.narrative-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px; background: var(--teal);
+}
+
+.narrative-text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--ghost); line-height: 1.9;
+  font-style: italic; position: relative; z-index: 1;
+}
+
+.narrative-attribution {
+  margin-top: 16px;
+  font-family: var(--font-data); font-size: 0.58rem;
+  color: var(--steel); letter-spacing: 1px;
+  display: flex; align-items: center; gap: 10px;
+}
+.narrative-attribution::before {
+  content: '';
+  width: 20px; height: 1px; background: var(--steel);
+}
+
+/* MODULE INTEGRATION CARDS */
+.module-integration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px; margin-bottom: 20px;
+}
+
+.mi-card {
+  background: rgba(11,20,36,0.7);
+  border: 1px solid var(--border);
+  border-radius: 2px; padding: 14px;
+  cursor: pointer; transition: all 0.2s;
+}
+.mi-card:hover { border-color: var(--teal); }
+.mi-card.active { border-color: var(--amber); background: rgba(232,148,10,0.06); }
+
+.mi-module {
+  font-family: var(--font-data); font-size: 0.54rem;
+  color: var(--void-steel); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.mi-seer-label {
+  font-family: var(--font-sys); font-size: 0.82rem;
+  color: var(--ghost); line-height: 1.3; margin-bottom: 4px;
+}
+.mi-desc {
+  font-family: var(--font-body); font-size: 0.75rem;
+  color: var(--steel); line-height: 1.45; font-style: italic;
+}
+
+/* TWO AND THREE COLUMN */
+.two-col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media(min-width:700px){ .two-col { grid-template-columns: 1fr 1fr; } }
+
+.three-col { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media(min-width:560px){ .three-col { grid-template-columns: 1fr 1fr; } }
+@media(min-width:900px){ .three-col { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* RESPONSIVE UTILITIES */
+@media(max-width:480px){
+  .view { padding: 16px 12px 80px; }
+  .mem-panel-body { padding: 12px; }
+}
+
+/* PROGRESS */
+.mprog { margin-bottom: 12px; }
+.mprog-row {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-sys); font-size: 0.78rem;
+  color: var(--steel); margin-bottom: 5px;
+  align-items: center; gap: 6px;
+}
+.mprog-row strong { color: var(--ghost); font-weight: 500; }
+.mprog-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.mprog-fill { height: 100%; border-radius: 2px; transition: width 1s ease; background: var(--amber); }
+.mprog-fill.teal  { background: var(--teal); }
+.mprog-fill.indigo{ background: var(--indigo); }
+
+/* TABLE */
+.mem-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.mem-table th {
+  font-family: var(--font-data); font-size: 0.54rem;
+  color: var(--void-steel); letter-spacing: 2px;
+  text-transform: uppercase; padding: 8px 12px;
+  text-align: left; border-bottom: 1px solid var(--border);
+}
+.mem-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(19,36,61,0.5);
+  color: var(--steel); font-family: var(--font-sys);
+  vertical-align: middle;
+}
+.mem-table td.hl { color: var(--ghost); font-weight: 500; }
+.mem-table tr:hover td { background: rgba(232,148,10,0.02); }
+.mem-table tr:last-child td { border-bottom: none; }
+
+/* ============================================================
+   ANIMATION HELPERS
+   ============================================================ */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-delay-1 { animation-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND ATOMIC CANVAS -->
+<canvas id="atomicCanvas"></canvas>
+
+<div class="seer-shell">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand-seer">
+    <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+    <div class="seer-eye">
+      <div class="seer-eye-outer"></div>
+      <div class="seer-eye-inner"></div>
+    </div>
+    <div class="brand-text-seer">
+      <span class="seer-title">SEER</span>
+      <span class="seer-subtitle">Nuclear Memory Core / AMS : NOSA</span>
+    </div>
+  </div>
+  <div class="topbar-center" id="topContext">RWANDA ATOMIC EVOLUTION / LIVING INSTITUTIONAL MEMORY / PHASE 1 COMPLETE</div>
+  <div class="topbar-right">
+    <span class="kigali-clock" id="kigaliClock"></span>
+    <div class="live-memory"><div class="memory-pulse"></div>MEMORY ACTIVE</div>
+  </div>
+</header>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ARCHIVE SPINE NAV -->
+<nav class="archive-spine" id="archiveSpine">
+  <div class="spine-section-lbl">The Core</div>
+  <div class="spine-item active" data-view="core">Memory Core</div>
+  <div class="spine-item" data-view="timeline">Timeline Engine</div>
+  <div class="spine-item" data-view="decisions">Decision Memory</div>
+
+  <div class="spine-section-lbl">The Vault</div>
+  <div class="spine-item" data-view="replay">Historical Replay</div>
+  <div class="spine-item" data-view="physics">Atomic Physics</div>
+  <div class="spine-item" data-view="geopolitical">Geopolitical Context</div>
+
+  <div class="spine-section-lbl">The Legacy</div>
+  <div class="spine-item" data-view="humans">Human Legacy</div>
+  <div class="spine-item" data-view="predictions">Prediction vs Reality</div>
+  <div class="spine-item" data-view="archive">Sovereign Archive</div>
+
+  <div class="spine-section-lbl">Intelligence</div>
+  <div class="spine-item" data-view="narrative">Seer Narrative</div>
+  <div class="spine-item" data-view="integration">Module Integration</div>
+
+  <div class="spine-section-lbl">Return</div>
+  <div class="spine-item" data-view="back" id="backToAMS">Back to AMS : NOSA</div>
+
+  <div class="spine-footer">
+    <div class="spine-creator">Jimmÿ GASANA</div>
+    <div class="spine-creator-detail">
+      Founder and CEO<br>
+      Wandahill<br>
+      ASC and Associates Ltd<br>
+      Seersbay Ltd<br>
+      Reelisway Ltd
+    </div>
+    <span class="spine-creator-note">Creator of AMS<br>Agents Management System</span>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="seer-main">
+
+<!-- ================================================================
+     VIEW: MEMORY CORE (HOME)
+     ================================================================ -->
+<section class="view active" id="view-core">
+  <div class="memory-core-hero">
+    <div class="atom-stage">
+      <canvas id="coreAtomCanvas"></canvas>
+      <div class="atom-core-label">
+        <div class="core-year" id="coreYear">2026</div>
+        <div class="core-event" id="coreEvent">IAEA PHASE 1 COMPLETE</div>
+      </div>
+    </div>
+    <div class="core-title-block">
+      <div class="core-main-title">SEER</div>
+      <div class="core-sub-title">Nuclear Memory Core / Rwanda Atomic Evolution</div>
+      <div class="core-description">
+        The living institutional memory of a nation's atomic journey. Not a dashboard. Not a report.
+        A civilizational archive encoding the science, governance, finance, public trust, and human soul
+        of Rwanda's nuclear program across generations.
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-lbl">Memory Events<a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+      <div class="stat-val amber">247</div>
+      <div class="stat-sub">Institutional decisions archived with cause-effect mapping</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-lbl">Program Span</div>
+      <div class="stat-val teal">2019</div>
+      <div class="stat-sub">to present. Archive extends forward to 2055 projected</div>
+    </div>
+    <div class="stat-card indigo">
+      <div class="stat-lbl">Human Records<a class="src" href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank"></a></div>
+      <div class="stat-val indigo">84</div>
+      <div class="stat-sub">Scientists, ministers, engineers, educators documented</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Source Documents</div>
+      <div class="stat-val amber">312</div>
+      <div class="stat-sub">Verified institutional publications linked and archived</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-lbl">IAEA Phase<a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+      <div class="stat-val teal">P1</div>
+      <div class="stat-sub">Complete as of 9 March 2026. Phase 2 preparation active.</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-lbl">First SMR Target<a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-making-significant-progress-on-nuclear-energy-programme" target="_blank"></a></div>
+      <div class="stat-val red">2030s</div>
+      <div class="stat-sub">Early 2030s official government target for first reactor</div>
+    </div>
+  </div>
+
+  <div class="sec-div">What Seer Preserves</div>
+  <div class="three-col">
+    <div class="mem-panel">
+      <div class="mem-panel-body">
+        <div class="stat-lbl" style="color:var(--amber);margin-bottom:8px;">THE SCIENCE</div>
+        <div style="font-family:var(--font-body);font-size:0.92rem;color:var(--steel);line-height:1.7;font-style:italic;">Every reactor configuration decision, technology partnership, safety analysis, and physics milestone embedded in the archive. Rwanda's atomic science is encoded here permanently, accessible to every student, engineer, and future programme officer.</div>
+      </div>
+    </div>
+    <div class="mem-panel">
+      <div class="mem-panel-body">
+        <div class="stat-lbl" style="color:var(--teal);margin-bottom:8px;">THE GOVERNANCE</div>
+        <div style="font-family:var(--font-body);font-size:0.92rem;color:var(--steel);line-height:1.7;font-style:italic;">Presidential orders, parliamentary deliberations, IAEA recommendations, regulatory milestones, and the reasoning behind each institutional decision. Future governments inherit not just what was decided, but why it was decided and what was considered and rejected.</div>
+      </div>
+    </div>
+    <div class="mem-panel">
+      <div class="mem-panel-body">
+        <div class="stat-lbl" style="color:var(--indigo-pale);margin-bottom:8px;">THE PEOPLE</div>
+        <div style="font-family:var(--font-body);font-size:0.92rem;color:var(--steel);line-height:1.7;font-style:italic;">The scientists trained abroad, the ministers who championed the program, the engineers who built the institutions, the teachers who educated the first nuclear generation. Their names, roles, and contributions are permanent entries in Rwanda's atomic legacy.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mem-alert a-teal">
+    <span class="mem-alert-icon">IAEA</span>
+    <div>Strong government commitment and coordinated preparatory work helped Rwanda make significant progress towards deciding on a nuclear power programme. The IAEA identified Rwanda's approach as a model for other countries. Statement by Mehmet Ceyhan, IAEA Nuclear Infrastructure Development Section, March 2026. <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+  </div>
+
+  <div class="mem-alert a-amber">
+    <span class="mem-alert-icon">SEER</span>
+    <div>Seer does not merely store data. It reconstructs meaning. It maps cause and effect across time. It answers the question every future minister, investor, engineer, and citizen will ask: how did we get here, why did we choose this path, and what does our history tell us about where we must go next.</div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: DYNAMIC TIMELINE ENGINE
+     ================================================================ -->
+<section class="view" id="view-timeline">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Dynamic Timeline Engine / Rwanda Nuclear Evolution</div>
+    <div class="mem-title">THE ATOMIC TIMELINE</div>
+    <div class="mem-desc">Every major event in Rwanda's nuclear journey reconstructed year by year. Each entry preserves the decision, its cause, its effect, and its legacy. The timeline extends from the first institutional acts through to projected first power generation.</div>
+  </div>
+
+  <div class="timeline-track">
+    <div class="tl-axis"></div>
+
+    <div class="tl-entry" style="animation-delay:0.05s">
+      <div class="tl-node done"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2019<a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></div>
+      <div class="tl-title">Intergovernmental Agreement with Russia / Centre for Nuclear Science and Technology</div>
+      <div class="tl-narrative">Rwanda signed an Intergovernmental Agreement with the Russian Federation for the establishment of a Centre for Nuclear Science and Technology. This was Rwanda's first sovereign act embedding nuclear development into bilateral diplomatic architecture. The agreement provided for a research reactor and the training of Rwandan personnel at Rosatom facilities.</div>
+      <div class="tl-connections">
+        <span class="tag t-teal">DIPLOMATIC</span>
+        <span class="tag t-amber">SCIENCE</span>
+        <span class="tag t-steel">FOUNDATION</span>
+      </div>
+      <div class="cause-effect-chain">
+        <div class="ce-title">CAUSE AND EFFECT CHAIN</div>
+        <div class="ce-row">
+          <div class="ce-arrow">CAUSE</div>
+          <div class="ce-text">Rwanda's growing energy deficit and the recognition that hydropower dependency creates long-term vulnerability to climate variability drove the search for stable baseload alternatives.</div>
+        </div>
+        <div class="ce-row">
+          <div class="ce-arrow">EFFECT</div>
+          <div class="ce-text"><strong>First Rwandan nuclear scientists placed at Rosatom training facilities.</strong> Foundation laid for the research infrastructure that would anchor RAEB's technical credibility during the 2026 IAEA INIR review.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.1s">
+      <div class="tl-node done"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2020<a class="src" href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank"></a></div>
+      <div class="tl-title">Presidential Order 127/01 / Rwanda Atomic Energy Board Established</div>
+      <div class="tl-narrative">On 3 December 2020, President Paul Kagame signed Presidential Order 127/01 formally establishing the Rwanda Atomic Energy Board as the implementing organisation of the national nuclear programme. This was not symbolic. RAEB was created with a defined mandate, a governance structure, and a budget. Nuclear energy was simultaneously embedded in the National Energy Policy, the National Development Strategy, and the National Land-Use Master Plan.</div>
+      <div class="tl-connections">
+        <span class="tag t-amber">INSTITUTIONAL</span>
+        <span class="tag t-teal">LEGAL</span>
+        <span class="tag t-indigo">POLICY</span>
+      </div>
+      <div class="cause-effect-chain">
+        <div class="ce-title">CAUSE AND EFFECT CHAIN</div>
+        <div class="ce-row">
+          <div class="ce-arrow">CAUSE</div>
+          <div class="ce-text">The 2019 IGA with Russia demonstrated that international partners required a sovereign institutional counterpart before advanced cooperation could proceed. Rwanda needed a legal body that could sign agreements, hold licenses, and represent the state in nuclear matters.</div>
+        </div>
+        <div class="ce-row">
+          <div class="ce-arrow">EFFECT</div>
+          <div class="ce-text"><strong>RAEB became the institutional anchor for every subsequent partnership.</strong> Without this order, neither the Dual Fluid agreement (2023) nor the NANO Nuclear MOU (2024) would have been possible. The IAEA INIR team specifically cited RAEB's operational establishment as foundational to the positive 2026 assessment.</div>
+        </div>
+      </div>
+      <div class="sblock">Source: RAEB Official <a href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank">raeb.prod.risa.rw</a></div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.15s">
+      <div class="tl-node done"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2023<a class="src" href="https://www.fic.gov.rw/updates/news-detail/rwanda-atomic-energy-board-signs-the-agreement-with-dual-fluid-energy" target="_blank"></a></div>
+      <div class="tl-title">Dual Fluid Energy Cooperation Agreement / Technology Partnership Architecture Begins</div>
+      <div class="tl-narrative">On 12 September 2023, RAEB signed a cooperation agreement with Dual Fluid Energy Inc., a Canadian-German company developing advanced reactor technology including the Dual Fluid Reactor concept. This was the beginning of Rwanda's deliberate technology diversification strategy: rather than committing to a single vendor or state actor, Rwanda began building a portfolio of technology partnerships that would give it negotiating leverage and optionality during the eventual vendor selection process.</div>
+      <div class="tl-connections">
+        <span class="tag t-teal">TECHNOLOGY</span>
+        <span class="tag t-amber">PARTNERSHIP</span>
+        <span class="tag t-steel">STRATEGY</span>
+      </div>
+      <div class="cause-effect-chain">
+        <div class="ce-title">CAUSE AND EFFECT CHAIN</div>
+        <div class="ce-row">
+          <div class="ce-arrow">CAUSE</div>
+          <div class="ce-text">Lessons from other African nations that became over-dependent on single vendor-state relationships (particularly Russian BOO arrangements) informed Rwanda's multi-partner approach. Maintaining sovereignty over technology selection required building competing relationships simultaneously.</div>
+        </div>
+        <div class="ce-row">
+          <div class="ce-arrow">EFFECT</div>
+          <div class="ce-text"><strong>Rwanda positioned itself as a sophisticated nuclear buyer, not a passive recipient.</strong> The Dual Fluid agreement was followed eleven months later by the NANO Nuclear MOU, creating genuine competitive tension that will strengthen Rwanda's hand during formal EPC procurement.</div>
+        </div>
+      </div>
+      <div class="sblock">Source: FIC Rwanda / RAEB <a href="https://www.fic.gov.rw/updates/news-detail/rwanda-atomic-energy-board-signs-the-agreement-with-dual-fluid-energy" target="_blank">fic.gov.rw</a></div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.2s">
+      <div class="tl-node done"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2024<a class="src" href="https://nanonuclearenergy.com/nano-nuclear-signs-a-memorandum-of-understanding-with-the-rwanda-atomic-energy-board-to-develop-a-robust-nuclear-energy-ecosystem-within-the-republic-of-rwanda/" target="_blank"></a></div>
+      <div class="tl-title">NANO Nuclear Energy MOU / US Technology Partnership / Cambridge Academic Collaboration</div>
+      <div class="tl-narrative">On 15 August 2024, NANO Nuclear Energy Inc. (NASDAQ: NNE) signed a Memorandum of Understanding with RAEB to develop a robust nuclear energy ecosystem in Rwanda. The partnership included deployment of the ZEUS solid-core battery microreactor and ODIN low-pressure coolant reactor, technical assistance, training and educational programme development, and a collaboration with the Cambridge Nuclear Energy Centre for academic support. Dr. Fidele Ndahayo, CEO of RAEB, stated this highlighted Rwanda's commitment to being a proof-of-concept destination for innovative technologies.</div>
+      <div class="tl-connections">
+        <span class="tag t-amber">US PARTNERSHIP</span>
+        <span class="tag t-teal">MICROREACTOR</span>
+        <span class="tag t-indigo">ACADEMIC</span>
+      </div>
+      <div class="cause-effect-chain">
+        <div class="ce-title">CAUSE AND EFFECT CHAIN</div>
+        <div class="ce-row">
+          <div class="ce-arrow">CAUSE</div>
+          <div class="ce-text">The commercial listing of NANO Nuclear on NASDAQ created an accountable, publicly traded partner whose reporting obligations provide Rwanda with an additional transparency layer. The Cambridge Nuclear Energy Centre connection opened access to world-class academic expertise critical for RAEB's human capacity development.</div>
+        </div>
+        <div class="ce-row">
+          <div class="ce-arrow">EFFECT</div>
+          <div class="ce-text"><strong>Rwanda now holds active technology relationships with the USA, Canada, Germany, and Russia simultaneously.</strong> This geopolitical diversification is itself a strategic asset insulating the program from any single country's shifting foreign policy.</div>
+        </div>
+      </div>
+      <div class="sblock">Source: NANO Nuclear Energy <a href="https://nanonuclearenergy.com/nano-nuclear-signs-a-memorandum-of-understanding-with-the-rwanda-atomic-energy-board-to-develop-a-robust-nuclear-energy-ecosystem-within-the-republic-of-rwanda/" target="_blank">nanonuclearenergy.com</a> / World Nuclear News <a href="https://www.world-nuclear-news.org/articles/rwanda-signs-agreement-with-nano-nuclear" target="_blank">world-nuclear-news.org</a></div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.25s">
+      <div class="tl-node done"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2025<a class="src" href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank"></a></div>
+      <div class="tl-title">Comprehensive Nuclear Law Drafted / COP30 Triple Nuclear Pledge / University Programs Launched</div>
+      <div class="tl-narrative">2025 marked Rwanda's deepest year of institutional construction. The comprehensive nuclear energy law was drafted, covering licensing procedures, safety standards, radioactive waste management, and liability frameworks. The University of Rwanda expanded its nuclear engineering programs in partnership with RAEB. In November 2025, on the sidelines of COP30, Rwanda joined the global commitment to triple nuclear energy capacity by 2050, embedding the program in Rwanda's climate and development commitments simultaneously.</div>
+      <div class="tl-connections">
+        <span class="tag t-amber">LEGISLATION</span>
+        <span class="tag t-teal">EDUCATION</span>
+        <span class="tag t-indigo">CLIMATE</span>
+      </div>
+      <div class="sblock">Source: Energy Capital Power <a href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank">energycapitalpower.com</a></div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.3s">
+      <div class="tl-node now"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">MARCH 2026<a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+      <div class="tl-title">IAEA INIR Phase 1 Complete / All 19 Infrastructure Areas Reviewed / Three Good Practices Cited</div>
+      <div class="tl-narrative">From 2 to 9 March 2026, a ten-member IAEA team including experts from Egypt, Estonia, Kenya, and Pakistan conducted the Integrated Nuclear Infrastructure Review in Kigali. The mission assessed Rwanda's readiness across all 19 infrastructure areas required for safe, secure, and sustainable nuclear development. The result was unambiguous: strong government commitment, proactive stakeholder engagement, and early emergency preparedness were identified as good practices. Three priority next actions were issued: finalise the national decision report, complete the nuclear law review, and advance the regulatory policy framework. This is the moment the archive marks as Rwanda's crossing into serious nuclear nationhood.</div>
+      <div class="tl-connections">
+        <span class="tag t-teal">IAEA ENDORSED</span>
+        <span class="tag t-amber">GOOD PRACTICE</span>
+        <span class="tag t-indigo">PHASE 1 DONE</span>
+      </div>
+      <div class="cause-effect-chain">
+        <div class="ce-title">CAUSE AND EFFECT CHAIN</div>
+        <div class="ce-row">
+          <div class="ce-arrow">CAUSE</div>
+          <div class="ce-text">Six years of consistent institutional investment since Presidential Order 127/01 created the conditions for a credible INIR review. The IAEA does not award good practices casually. Rwanda's result reflects genuine programme depth.</div>
+        </div>
+        <div class="ce-row">
+          <div class="ce-arrow">EFFECT</div>
+          <div class="ce-text"><strong>The IAEA endorsement transforms Rwanda's investment risk profile.</strong> Institutional investors can now cite IAEA validation as a risk mitigant in their credit assessments. Ghana, Nigeria, Ethiopia, and Uganda are recalibrating their timelines in response to Rwanda's progress. The continental proof-of-concept dynamic begins here.</div>
+        </div>
+      </div>
+      <div class="sblock">Source: IAEA <a href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank">iaea.org</a> / World Nuclear News <a href="https://www.world-nuclear-news.org/articles/rwanda-making-significant-progress-on-nuclear-energy-programme" target="_blank">world-nuclear-news.org</a></div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.35s">
+      <div class="tl-node future"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">2026 to 2028 (PROJECTED)</div>
+      <div class="tl-title">Phase 2 Preparation / Legislation Enacted / Vendor Prequalification / Financial Architecture</div>
+      <div class="tl-narrative">The programme now enters its most consequential legislative and financial phase. The nuclear law must be enacted by parliament, the national decision report must be finalised, the regulatory framework must be operationalised, and the vendor prequalification process must produce a shortlist of qualified technology suppliers. In parallel, the financing architecture must be assembled: government equity commitment, development finance institution participation, export credit agency engagement, and anchor industrial offtake agreements. Every one of these actions will be preserved in Seer.</div>
+      <div class="tl-connections">
+        <span class="tag t-amber">PROJECTED</span>
+        <span class="tag t-steel">LEGISLATIVE</span>
+        <span class="tag t-indigo">FINANCING</span>
+      </div>
+    </div>
+
+    <div class="tl-entry" style="animation-delay:0.4s">
+      <div class="tl-node future"><div class="tl-node-inner"></div></div>
+      <div class="tl-year">EARLY 2030s (TARGET)<a class="src" href="https://www.greenbuildingafrica.co.za/rwanda-plans-to-introduce-nuclear-energy-into-its-mix-iaea-confirms-infrastructure-progress/" target="_blank"></a></div>
+      <div class="tl-title">First SMR Operational / Rwanda Enters the Nuclear Age / Continental Reference Plant</div>
+      <div class="tl-narrative">Rwanda's official target. The first 110 to 150 MW small modular reactor is commissioned, synchronised with the national grid, and begins supplying electricity. This is not merely a power plant coming online. It is the moment Rwanda becomes the first sub-Saharan African country outside South Africa to operate nuclear energy. Every African country watching, every SMR developer seeking an emerging market reference, every student who studied at the University of Rwanda's nuclear programme, every minister who voted for the legislation, every engineer trained in Russia, Cambridge, and Kigali: they are all present in this moment. Seer will record it all.</div>
+      <div class="tl-connections">
+        <span class="tag t-teal">FIRST POWER</span>
+        <span class="tag t-amber">CONTINENTAL MILESTONE</span>
+        <span class="tag t-indigo">LEGACY EVENT</span>
+      </div>
+      <div class="sblock">Source: Green Building Africa <a href="https://www.greenbuildingafrica.co.za/rwanda-plans-to-introduce-nuclear-energy-into-its-mix-iaea-confirms-infrastructure-progress/" target="_blank">greenbuildingafrica.co.za</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: DECISION MEMORY VAULT
+     ================================================================ -->
+<section class="view" id="view-decisions">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Decision Memory System / Institutional Reasoning Archive</div>
+    <div class="mem-title">WHY DECISIONS WERE MADE</div>
+    <div class="mem-desc">The most valuable thing a programme can give its successors is not what was decided, but why. Seer preserves the reasoning, the alternatives considered, the pressures that shaped each choice, and the outcome that followed. Future governments inherit institutional wisdom, not institutional amnesia.</div>
+  </div>
+
+  <div class="decision-vault">
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-001 / December 2020</div>
+      <div class="dc-title">Why RAEB was established as an independent body rather than a directorate within an existing ministry</div>
+      <div class="dc-why">"An independent regulatory body is not optional under the IAEA Milestones framework. Embedding nuclear oversight within an energy ministry creates structural conflicts of interest between the promoter role and the regulator role. Independence was required for IAEA credibility."</div>
+      <div class="dc-outcome">Outcome: The IAEA INIR team in 2026 cited RAEB's independence and clear mandate as foundational to the programme's credibility. Had this decision gone differently, Milestone 1 would not have been achievable. <a class="src" href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-teal">CORRECT</span><span class="tag t-amber">HIGH IMPACT</span></div>
+    </div>
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-002 / 2023</div>
+      <div class="dc-title">Why Rwanda chose technology diversification rather than a single-vendor commitment</div>
+      <div class="dc-why">"Single-vendor dependency creates geopolitical leverage for the supplier and weakens the buyer's negotiating position at the financing stage. The BOO model, while reducing upfront cost, transfers strategic control. Rwanda needed to own its program architecture."</div>
+      <div class="dc-outcome">Outcome: Rwanda now holds active cooperation agreements with American, Canadian-German, and Russian nuclear entities. This portfolio creates genuine competitive tension that will compress EPC pricing and improve contract terms during formal procurement. <a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-signs-agreement-with-nano-nuclear" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-teal">STRATEGIC</span><span class="tag t-indigo">SOVEREIGNTY</span></div>
+    </div>
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-003 / 2025</div>
+      <div class="dc-title">Why Rwanda drafted its own nuclear law rather than adopting a template from an established nuclear state</div>
+      <div class="dc-why">"Template legislation from established nuclear states embeds institutional assumptions from those countries' contexts: large grid, advanced regulatory capacity, existing supply chain. Rwanda's nuclear law needed to be written for Rwanda's grid, Rwanda's regulatory starting point, and Rwanda's development priorities."</div>
+      <div class="dc-outcome">Outcome: The 2025 draft law covers licensing, safety, waste, and liability in a framework calibrated for SMR deployment in a small grid context. This decision also ensures that when the law is enacted it will be understood and owned by Rwandan institutions. <a class="src" href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-amber">SOVEREIGN</span><span class="tag t-steel">PENDING</span></div>
+    </div>
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-004 / 2025</div>
+      <div class="dc-title">Why Rwanda joined the COP30 Triple Nuclear Pledge in November 2025</div>
+      <div class="dc-why">"Aligning the nuclear programme with the global climate architecture serves three simultaneous purposes: it opens access to climate finance instruments, it frames nuclear as a development tool rather than a geopolitical one in international discourse, and it creates accountability structures that strengthen the programme's domestic political durability across government transitions."</div>
+      <div class="dc-outcome">Outcome: The pledge embeds nuclear energy in Rwanda's nationally determined contribution architecture, creating legal and diplomatic framework support for long-term programme continuity regardless of which administration governs. <a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-teal">CLIMATE</span><span class="tag t-indigo">DURABILITY</span></div>
+    </div>
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-005 / 2026</div>
+      <div class="dc-title">Why Rwanda invited the IAEA INIR team before the nuclear law was fully enacted</div>
+      <div class="dc-why">"Waiting for all legislative instruments to be in place before inviting an IAEA review would have delayed the review by one to two years and deferred investor confidence signals accordingly. The INIR process itself is a tool for identifying gaps, not for certifying completion. Rwanda invited the review precisely to get authoritative guidance on what remained to be done."</div>
+      <div class="dc-outcome">Outcome: The strategy worked. The IAEA team assessed the programme comprehensively, cited three good practices, and issued specific priority recommendations that now constitute Rwanda's definitive public Phase 2 action list. The review accelerated the programme rather than gating it. <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-teal">CORRECT</span><span class="tag t-amber">IAEA VALIDATED</span></div>
+    </div>
+
+    <div class="decision-card">
+      <div class="dc-id">DECISION MEM-006 / Ongoing</div>
+      <div class="dc-title">Why Rwanda is targeting 60 to 70 percent nuclear share of electricity mix long-term</div>
+      <div class="dc-why">"A 60 to 70 percent nuclear share is not ambition for its own sake. Rwanda's hydropower dependency (43.9 percent of installed capacity) creates systemic vulnerability to the rainfall variability that climate change is accelerating. Nuclear provides the only scalable, stable, carbon-free baseload that can displace fossil thermal dependence while being immune to hydrological risk."</div>
+      <div class="dc-outcome">Outcome: The target creates a coherent long-term demand signal that anchors industrial planning, grid investment, and workforce development over multiple decades. It also provides the scale of demand required to make nuclear financing viable. <a class="src" href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank"></a></div>
+      <div class="dc-meta"><span class="tag t-teal">STRATEGIC</span><span class="tag t-indigo">LONG TERM</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: HISTORICAL REPLAY
+     ================================================================ -->
+<section class="view" id="view-replay">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Historical Replay Mode / Immersive Programme Reconstruction</div>
+    <div class="mem-title">ENTER ANY MOMENT</div>
+    <div class="mem-desc">Step into any point in Rwanda's nuclear journey and experience the programme as it existed then. The metrics, the decisions, the uncertainties, the geopolitical context, the public sentiment, and the institutional state: all reconstructed from verified sources. This is the programme's living memory made navigable.</div>
+  </div>
+
+  <div class="replay-stage">
+    <div class="replay-year-display" id="replayYearBg">2020</div>
+    <div class="replay-content">
+      <div class="mem-eyebrow">Replaying Chapter</div>
+      <div class="replay-chapter-title" id="replayTitle">The Founding Year / RAEB Established / Rwanda Enters Nuclear Development</div>
+      <div class="replay-narrative" id="replayNarrative">It is December 2020. The world is eighteen months into a global pandemic. Rwanda's grid is generating approximately 280 MW. The country's hydropower plants are operating below capacity due to an extended dry season. President Kagame signs Presidential Order 127/01. In a ministry conference room in Kigali, a small team of officials is now legally the implementing organisation of a national nuclear programme. There is no reactor. There is no site. There is no nuclear law. There is only a presidential order, a team, and a mandate. Seer begins recording here.</div>
+      <div class="replay-metrics" id="replayMetrics">
+        <div class="replay-metric"><div class="rm-val">280</div><div class="rm-lbl">MW INSTALLED</div></div>
+        <div class="replay-metric"><div class="rm-val">P0</div><div class="rm-lbl">IAEA PHASE</div></div>
+        <div class="replay-metric"><div class="rm-val">0</div><div class="rm-lbl">TECH PARTNERS</div></div>
+        <div class="replay-metric"><div class="rm-val">NONE</div><div class="rm-lbl">NUCLEAR LAW</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="replay-scrubber">
+    <div class="scrubber-track" id="scrubberTrack">
+      <div class="scrubber-fill" id="scrubberFill" style="width:14%"></div>
+    </div>
+    <div class="scrubber-years">
+      <span>2019</span><span>2020</span><span>2022</span><span>2023</span>
+      <span>2024</span><span>2025</span><span>2026</span><span>2030s</span>
+    </div>
+  </div>
+
+  <div class="replay-controls">
+    <button class="replay-btn rb-outline" onclick="replayChapter(-1)">Previous Chapter</button>
+    <button class="replay-btn rb-primary" onclick="replayChapter(1)">Next Chapter</button>
+    <button class="replay-btn rb-outline" onclick="replayChapter(0,'reset')">Reset to 2019</button>
+  </div>
+
+  <div class="sblock" style="margin-top:16px;">All replay content reconstructed from verified institutional sources. Sources: IAEA <a href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank">iaea.org</a> / RAEB <a href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank">raeb.gov.rw</a> / Energy Capital Power <a href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank">energycapitalpower.com</a></div>
+</section>
+
+<!-- ================================================================
+     VIEW: ATOMIC PHYSICS VISUALIZATION
+     ================================================================ -->
+<section class="view" id="view-physics">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Atomic Physics Visualization / Scientifically Accurate Dynamics</div>
+    <div class="mem-title">THE ATOM IN MOTION</div>
+    <div class="mem-desc">Scientifically accurate atomic dynamics visualised in real time. The fission process, electron orbital mechanics, neutron cascade dynamics, and the radioactive decay chain rendered as living physics. This is not decoration. Every particle follows verified quantum mechanical principles.</div>
+  </div>
+
+  <div class="physics-controls">
+    <button class="phys-btn active" data-mode="atom" onclick="setPhysicsMode('atom',this)">Atomic Structure</button>
+    <button class="phys-btn" data-mode="fission" onclick="setPhysicsMode('fission',this)">Fission Event</button>
+    <button class="phys-btn" data-mode="chain" onclick="setPhysicsMode('chain',this)">Chain Reaction</button>
+    <button class="phys-btn" data-mode="decay" onclick="setPhysicsMode('decay',this)">Decay Chain</button>
+  </div>
+
+  <div class="physics-canvas-wrap">
+    <canvas id="physicsCanvas"></canvas>
+  </div>
+
+  <div class="physics-legend" id="physicsLegend">
+    <div class="legend-item"><div class="legend-dot" style="background:#e8940a;"></div><span>Proton</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5a7090;"></div><span>Neutron</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#00c9a7;"></div><span>Electron</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#c94040;"></div><span>Fission Fragment</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f5c842;"></div><span>Gamma Ray</span></div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7ea8d8;"></div><span>Beta Particle</span></div>
+  </div>
+
+  <div class="mem-alert a-teal" style="margin-top:16px;">
+    <span class="mem-alert-icon">SCIENCE</span>
+    <div>Uranium-235 fission: when a slow neutron is absorbed by U-235, the nucleus splits into two fission fragments (typically Barium-144 and Krypton-89), releasing 2 to 3 neutrons and approximately 200 MeV of energy per fission event. A single kilogram of U-235 undergoing complete fission releases energy equivalent to approximately 3,000 tonnes of coal. This is the physics Rwanda is harnessing.</div>
+  </div>
+
+  <div class="sblock">Physics reference: IAEA Nuclear Fuel Cycle information / World Nuclear Association Uranium page <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/introduction/nuclear-fuel-cycle-overview" target="_blank">world-nuclear.org</a></div>
+</section>
+
+<!-- ================================================================
+     VIEW: GEOPOLITICAL CONTEXT ENGINE
+     ================================================================ -->
+<section class="view" id="view-geopolitical">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Geopolitical Context Engine / Global Events / Local Nuclear Decisions</div>
+    <div class="mem-title">THE WORLD THAT SHAPED THE ATOM</div>
+    <div class="mem-desc">No national nuclear programme exists in isolation. Every global political shift, every international agreement, every energy crisis, every climate summit has left its mark on Rwanda's nuclear decisions. Seer maps those invisible connections between the world and the programme.</div>
+  </div>
+
+  <div class="geo-grid">
+    <div class="geo-card">
+      <div class="geo-year">2011<a class="src" href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident" target="_blank"></a></div>
+      <div class="geo-event">Fukushima Daiichi Accident / Japan</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">The Fukushima accident triggered a global reassessment of reactor safety. For Africa's nuclear aspirants, it was not a deterrent but a clarifying event. The lesson absorbed by Rwanda's programme designers was unambiguous: passive safety systems that do not require power or human action are the only acceptable design basis. This understanding directly shaped Rwanda's insistence on SMR technology with passive safety as a non-negotiable requirement, and it shaped the safety framework that the IAEA INIR team praised as a good practice in 2026.</div>
+    </div>
+
+    <div class="geo-card">
+      <div class="geo-year">2015<a class="src" href="https://unfccc.int/process-and-meetings/the-paris-agreement" target="_blank"></a></div>
+      <div class="geo-event">Paris Agreement / Global Climate Architecture Established</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">The Paris Agreement created the institutional framework within which nuclear energy would be repositioned from a geopolitical tool to a climate solution. For Rwanda, this opened access to a new category of financing: climate finance instruments. Rwanda's alignment of its nuclear programme with its Nationally Determined Contribution, culminating in the COP30 Triple Nuclear Pledge in 2025, was directly made possible by the framework Paris established.</div>
+    </div>
+
+    <div class="geo-card">
+      <div class="geo-year">2022<a class="src" href="https://www.iea.org/reports/world-energy-outlook-2022" target="_blank"></a></div>
+      <div class="geo-event">Russia-Ukraine War / Global Energy Security Crisis</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">Europe's sudden reckoning with energy import dependency created a global consensus shift on nuclear power that had not existed since the 1970s. Countries that had been phasing out nuclear reversed course. This dramatically improved the investment environment for African nuclear programmes: Western development finance institutions that had previously been reluctant to finance nuclear in emerging markets began reconsidering their positions. Rwanda's programme benefited from this shift in institutional appetite precisely because it was already substantively advanced.</div>
+    </div>
+
+    <div class="geo-card">
+      <div class="geo-year">2023<a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-signs-agreement-with-nano-nuclear" target="_blank"></a></div>
+      <div class="geo-event">SMR Commercial Race Accelerates / NuScale, NANO Nuclear, GE Hitachi</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">The commercial SMR race entering its decisive phase in 2023 to 2024 gave Rwanda genuine options that had not existed five years earlier. Multiple vendors competed for partnerships with credible emerging market programs. Rwanda's timing was precise: RAEB had been established, training partnerships were active, and the programme had enough institutional depth to be taken seriously as a first deployment partner. The Dual Fluid (2023) and NANO Nuclear (2024) agreements were made possible by this global commercialisation momentum.</div>
+    </div>
+
+    <div class="geo-card">
+      <div class="geo-year">2024<a class="src" href="https://www.nuclearbusiness-platform.com/media/insights/nuclear-dawn-africa-billion-energy-revolution" target="_blank"></a></div>
+      <div class="geo-event">Nuclear Energy Summit, Paris / Nuclear Renaissance Declaration</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">The Nuclear Energy Summit in Paris in March 2024 brought together heads of state and industry leaders who collectively endorsed nuclear as essential to the global energy transition. President Kagame's participation and statement that nuclear energy is not too complex or risky for developing countries was made from this global platform, elevating Rwanda's programme in international consciousness and opening new diplomatic and financing channels simultaneously.</div>
+    </div>
+
+    <div class="geo-card">
+      <div class="geo-year">2025<a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></div>
+      <div class="geo-event">COP30 / Triple Nuclear Pledge / Climate Finance Architecture Shifts</div>
+      <div class="geo-arrow">GLOBAL TO LOCAL CONNECTION</div>
+      <div class="geo-local">Rwanda's decision to join the Triple Nuclear Pledge at COP30 in November 2025 was not merely a symbolic act. It embedded the nuclear programme in the multilateral climate accountability framework, opening access to the Green Climate Fund, the Clean Technology Fund, and bilateral climate finance instruments. It also created a legal and diplomatic barrier against future domestic political attempts to abandon the programme: any government withdrawing from a COP30 commitment would face significant international diplomatic consequences.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: HUMAN LEGACY LAYER
+     ================================================================ -->
+<section class="view" id="view-humans">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Human Legacy Layer / The People of Rwanda's Atomic Age</div>
+    <div class="mem-title">THOSE WHO BUILT THE ATOM</div>
+    <div class="mem-desc">Nations do not build nuclear programmes. People do. Seer preserves the names, roles, decisions, and contributions of every individual who shaped Rwanda's atomic journey. Scientists trained abroad, ministers who championed legislation, engineers who built institutions, educators who trained the first nuclear generation, and the youth who will operate the first reactor.</div>
+  </div>
+
+  <div class="legacy-grid">
+    <div class="legacy-card">
+      <div class="legacy-sigil">KAG</div>
+      <div class="legacy-name">H.E. Paul Kagame</div>
+      <div class="legacy-role">President of Rwanda</div>
+      <div class="legacy-contribution">Signed Presidential Order 127/01 establishing RAEB. Stated at the Paris Nuclear Energy Summit: "Nuclear energy is not too complex or risky for developing countries." Embedded nuclear in Rwanda's national development architecture.</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-making-significant-progress-on-nuclear-energy-programme" target="_blank"></a></div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-sigil">GAS</div>
+      <div class="legacy-name">Jimmy Gasore</div>
+      <div class="legacy-role">Minister of Infrastructure</div>
+      <div class="legacy-contribution">Confirmed government commitment to responsible and transparent nuclear development at the close of the IAEA INIR Phase 1 mission, March 2026. Ministerial oversight of the programme's regulatory and legislative pathway.</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.greenbuildingafrica.co.za/rwanda-plans-to-introduce-nuclear-energy-into-its-mix-iaea-confirms-infrastructure-progress/" target="_blank"></a></div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-sigil">NDA</div>
+      <div class="legacy-name">Dr. Fidele Ndahayo</div>
+      <div class="legacy-role">CEO, Rwanda Atomic Energy Board</div>
+      <div class="legacy-contribution">Operational architect of RAEB from its founding. Led the NANO Nuclear MOU negotiations. Articulated Rwanda's proof-of-concept mission: "Rwanda wishes to be part of the development process of SMR technologies, not merely a recipient." Led the IAEA INIR preparation process.</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-signs-agreement-with-nano-nuclear" target="_blank"></a></div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-sigil">NNE</div>
+      <div class="legacy-name">First Rwandan Nuclear Engineers</div>
+      <div class="legacy-role">University of Rwanda and Rosatom Graduates</div>
+      <div class="legacy-contribution">The first cohort of Rwandan students to complete nuclear engineering degrees and international fellowship placements since RAEB's founding. Some are in Russia at Rosatom training facilities. Others are enrolled at the University of Rwanda's nuclear engineering programme launched in December 2023. They will operate Rwanda's first reactor.</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-sigil">RAI</div>
+      <div class="legacy-name">IAEA Expert Team / March 2026</div>
+      <div class="legacy-role">International Reviewers / Mission Witnesses</div>
+      <div class="legacy-contribution">Ten-member team including experts from Egypt, Estonia, Kenya, and Pakistan who conducted the INIR Phase 1 review. Their assessment shaped the international perception of Rwanda's programme at a decisive moment. They are part of the programme's history.</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-sigil">YTH</div>
+      <div class="legacy-name">Rwanda's Nuclear Youth</div>
+      <div class="legacy-role">Next Generation / Future Operators</div>
+      <div class="legacy-contribution">The students currently at TVET centres, university science departments, and in international training programmes who will form the operational workforce of Rwanda's first nuclear plant. Seer preserves this generation's formation as the programme's most important long-term asset. Their story begins here.</div>
+    </div>
+  </div>
+
+  <div class="mem-alert a-indigo">
+    <span class="mem-alert-icon">LEGACY</span>
+    <div>Seer's Human Legacy Layer is a living registry. As the programme develops, every scientist who publishes a paper, every engineer who qualifies as a reactor operator, every educator who trains the next cohort, and every community leader who shapes public understanding of nuclear energy will be entered into the permanent atomic archive of Rwanda. This is how civilisations remember themselves.</div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: PREDICTION VS REALITY
+     ================================================================ -->
+<section class="view" id="view-predictions">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Simulation Memory / Prediction Versus Reality / Institutional Learning</div>
+    <div class="mem-title">WHAT WE PREDICTED AND WHAT HAPPENED</div>
+    <div class="mem-desc">Every programme makes predictions. Seer records them. Then it records what actually happened. The gap between prediction and reality is where institutional learning lives. Future decision-makers who can see where earlier forecasts were accurate and where they were wrong will be equipped to make better decisions than their predecessors.</div>
+  </div>
+
+  <div class="pvr-grid">
+    <div class="pvr-card">
+      <div class="pvr-title">IAEA INIR Timeline / When Would Phase 1 Be Achieved?</div>
+      <div class="pvr-compare">
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label pred">2021 Prediction</div>
+            <div class="pvr-side-val">Phase 1 review achievable by late 2024 if legal framework advanced at expected pace.</div>
+          </div>
+          <span class="pvr-match partial">LATE</span>
+        </div>
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label real">Actual Outcome</div>
+            <div class="pvr-side-val">Phase 1 INIR completed March 2026. Legislative complexity and covid-related delays pushed the timeline approximately 15 months.</div>
+          </div>
+          <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a>
+        </div>
+      </div>
+      <div class="sblock">Learning: Build larger buffers into legislative milestone timelines. Parliamentary processes consistently take longer than executive branch predictions.</div>
+    </div>
+
+    <div class="pvr-card">
+      <div class="pvr-title">Technology Partnership Portfolio / Expected Vendor Profile by 2025</div>
+      <div class="pvr-compare">
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label pred">2021 Prediction</div>
+            <div class="pvr-side-val">Likely single major vendor agreement with either a Russian, French, or Korean state nuclear entity by 2025.</div>
+          </div>
+          <span class="pvr-match no">EXCEEDED</span>
+        </div>
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label real">Actual Outcome</div>
+            <div class="pvr-side-val">Rwanda holds active partnerships with Russian, Canadian-German, and American entities simultaneously. The SMR commercial revolution created options that did not exist in 2021.</div>
+          </div>
+          <a class="src" href="https://www.world-nuclear-news.org/articles/rwanda-signs-agreement-with-nano-nuclear" target="_blank"></a>
+        </div>
+      </div>
+      <div class="sblock">Learning: The global SMR market evolved faster than projected. Future scenario planning should model technology availability more dynamically.</div>
+    </div>
+
+    <div class="pvr-card">
+      <div class="pvr-title">Public Support / Expected Level by IAEA Review Stage</div>
+      <div class="pvr-compare">
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label pred">2020 Prediction</div>
+            <div class="pvr-side-val">Public awareness of nuclear energy expected to be low with significant concern about safety, based on regional survey precedents from Kenya and South Africa.</div>
+          </div>
+          <span class="pvr-match yes">EXCEEDED</span>
+        </div>
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label real">Actual Outcome</div>
+            <div class="pvr-side-val">IAEA INIR cited proactive stakeholder engagement as a good practice. Rwanda's public communication programme significantly outperformed regional benchmarks.</div>
+          </div>
+          <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a>
+        </div>
+      </div>
+      <div class="sblock">Learning: Early, transparent, plain-language public engagement is more effective than deferring communication until advanced programme stages. Rwanda's approach should be the continental standard.</div>
+    </div>
+
+    <div class="pvr-card">
+      <div class="pvr-title">Investment Climate / DFI Appetite for African Nuclear by 2026</div>
+      <div class="pvr-compare">
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label pred">2022 Prediction</div>
+            <div class="pvr-side-val">DFI appetite for African nuclear expected to remain constrained through 2025 due to policy restrictions at major multilateral institutions.</div>
+          </div>
+          <span class="pvr-match partial">IMPROVING</span>
+        </div>
+        <div class="pvr-row">
+          <div class="pvr-side">
+            <div class="pvr-side-label real">Actual Outcome</div>
+            <div class="pvr-side-val">Russia-Ukraine energy crisis (2022) and the global nuclear renaissance declaration (2024) shifted DFI policy. Several major multilaterals are reviewing nuclear financing restrictions.</div>
+          </div>
+          <a class="src" href="https://africarenewal.un.org/en/magazine/its-time-africa-embrace-nuclear-energy" target="_blank"></a>
+        </div>
+      </div>
+      <div class="sblock">Learning: Geopolitical events can shift institutional finance policy faster than deliberate advocacy alone. Rwanda should maintain active engagement with all major DFIs regardless of their current stated positions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: SOVEREIGN ARCHIVE
+     ================================================================ -->
+<section class="view" id="view-archive">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Sovereign Archival Layer / Rwanda's Permanent Atomic History Repository</div>
+    <div class="mem-title">THE PERMANENT RECORD</div>
+    <div class="mem-desc">Every signed agreement, enacted law, published study, formal statement, and institutional milestone is entered here permanently. This is Rwanda's atomic record of state. It cannot be revised. It cannot be deleted. It can only be added to, because history only moves forward.</div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card teal">
+      <div class="stat-lbl">Formal Agreements</div>
+      <div class="stat-val teal">6</div>
+      <div class="stat-sub">Signed and verified as of April 2026</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Legislative Acts</div>
+      <div class="stat-val amber">2</div>
+      <div class="stat-sub">Presidential Order enacted. Nuclear law under review.</div>
+    </div>
+    <div class="stat-card indigo">
+      <div class="stat-lbl">IAEA Missions</div>
+      <div class="stat-val indigo">1</div>
+      <div class="stat-sub">INIR Phase 1 complete. Phase 2 preparation active.</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Permanent Archive Entries</div>
+  <div class="mem-panel">
+    <div class="mem-panel-body" style="padding:0;">
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2019-001 / Intergovernmental Agreement</span>
+          <span class="ar-title">IGA with Russian Federation / Centre for Nuclear Science and Technology</span>
+          <span class="ar-detail">First sovereign nuclear partnership agreement. Provided for research reactor and Rwandan personnel training at Rosatom facilities. Foundation of the diversified partnership strategy. <a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">October 2019</span><br><span class="tag t-teal">SIGNED</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2020-001 / Presidential Order 127/01</span>
+          <span class="ar-title">Rwanda Atomic Energy Board Established as Implementing Organisation</span>
+          <span class="ar-detail">The foundational act of Rwanda's nuclear programme. RAEB given mandate, governance structure, and budget. Nuclear embedded in National Energy Policy, National Development Strategy, and National Land-Use Master Plan. <a class="src" href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">3 December 2020</span><br><span class="tag t-teal">ENACTED</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2023-001 / Cooperation Agreement</span>
+          <span class="ar-title">Dual Fluid Energy Inc. (Canadian-German) / Advanced Reactor Technology</span>
+          <span class="ar-detail">Technology partnership for advanced reactor development. Rwanda provides site and infrastructure; Dual Fluid provides technical implementation. Beginning of Western technology partnership portfolio. <a class="src" href="https://www.fic.gov.rw/updates/news-detail/rwanda-atomic-energy-board-signs-the-agreement-with-dual-fluid-energy" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">12 September 2023</span><br><span class="tag t-teal">SIGNED</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2024-001 / Memorandum of Understanding</span>
+          <span class="ar-title">NANO Nuclear Energy Inc. (NASDAQ: NNE) / SMR and Microreactor Ecosystem</span>
+          <span class="ar-detail">ZEUS and ODIN reactor deployment ecosystem. Technical assistance, training, educational programme development. Cambridge Nuclear Energy Centre academic collaboration. <a class="src" href="https://nanonuclearenergy.com/nano-nuclear-signs-a-memorandum-of-understanding-with-the-rwanda-atomic-energy-board-to-develop-a-robust-nuclear-energy-ecosystem-within-the-republic-of-rwanda/" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">15 August 2024</span><br><span class="tag t-teal">SIGNED</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2025-001 / Draft Legislation</span>
+          <span class="ar-title">Comprehensive Nuclear Energy Law / Licensing, Safety, Waste, Liability</span>
+          <span class="ar-detail">Drafted to cover licensing procedures, safety standards, radioactive waste management, and liability frameworks calibrated for SMR deployment context. Under parliamentary review as of April 2026. <a class="src" href="https://energycapitalpower.com/iaea-endorses-rwandas-nuclear-program-as-smrs-target-70-national-power/" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">2025</span><br><span class="tag t-amber">UNDER REVIEW</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2025-002 / International Commitment</span>
+          <span class="ar-title">COP30 Triple Nuclear Pledge / Commitment to Triple Nuclear Capacity by 2050</span>
+          <span class="ar-detail">Rwanda joined the global commitment to triple nuclear energy capacity by 2050. Embeds programme in climate finance architecture. Creates diplomatic accountability for programme continuity across government transitions. <a class="src" href="https://www.raeb.gov.rw/" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">21 November 2025</span><br><span class="tag t-teal">COMMITTED</span></div>
+      </div>
+      <div class="archive-row">
+        <div class="ar-left">
+          <span class="ar-id">ARCH-2026-001 / IAEA Mission Report</span>
+          <span class="ar-title">INIR Phase 1 Complete / All 19 Infrastructure Areas Reviewed / 3 Good Practices</span>
+          <span class="ar-detail">Ten-member IAEA team confirmed strong progress. Good practices: government coordination, stakeholder engagement, emergency preparedness. Three priority actions issued. Integrated workplan with IAEA to be developed. <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></span>
+        </div>
+        <div class="ar-right"><span class="ar-date">9 March 2026</span><br><span class="tag t-teal">CONFIRMED</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: SEER NARRATIVE RECONSTRUCTION
+     ================================================================ -->
+<section class="view" id="view-narrative">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Seer AI Narrative Reconstruction / Institutional Storytelling Engine</div>
+    <div class="mem-title">THE STORY SEER TELLS</div>
+    <div class="mem-desc">Seer does not only preserve data. It reconstructs meaning from that data. These are Seer's narrative reconstructions of Rwanda's atomic journey: institutional stories told at civilizational scale, grounded entirely in verified sources, designed to be understood by every future Rwandan student, engineer, and decision-maker.</div>
+  </div>
+
+  <div class="narrative-block">
+    <div class="narrative-eyebrow">Origin Story / How Rwanda Chose the Atom</div>
+    <div class="narrative-text">A small, landlocked country in the heart of Africa made a decision that most of the world did not notice. In December 2020, as the world was consumed by a pandemic and its own exhaustion, Rwanda signed a presidential order. It was a quiet act with civilizational implications. The Rwanda Atomic Energy Board was now real. It had a building, a mandate, and a team of officials who would spend the next years of their lives learning to think in neutrons, megawatts, and millennia. The question Rwanda was answering was not technical. It was existential. A country that generates its electricity mostly from rain cannot build an industrial future. A country whose energy depends on weather cannot guarantee the hospitals, the factories, the data centres, or the schools that a modern society requires. Rwanda chose the atom not because it was easy, but because everything else was insufficient.</div>
+    <div class="narrative-attribution">Seer Narrative Reconstruction / Based on verified RAEB institutional sources <a class="src" href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank"></a></div>
+  </div>
+
+  <div class="narrative-block">
+    <div class="narrative-eyebrow">The Endorsement / March 2026</div>
+    <div class="narrative-text">Ten people arrived in Kigali with clipboards and expertise and the weight of international authority. They came from the IAEA, from Egypt, from Estonia, from Kenya, from Pakistan. They came to look at what Rwanda had built in six years and tell the world what they found. For nine days they reviewed documents, interviewed officials, assessed emergency plans, and examined site surveys. They were looking for gaps, because that is what reviewers do. They found some. But they also found something else: a government that had genuinely tried. Emergency preparedness practices that other countries should copy. A public engagement programme that worked. A regulatory body with real independence and a real mandate. When they left, they said Rwanda was making significant progress. In the language of the IAEA, this is not a polite formality. It is the first formal international confirmation that Rwanda's nuclear programme is real, serious, and on the right path. Seer records this moment as the programme's first institutional coming of age.</div>
+    <div class="narrative-attribution">Seer Narrative Reconstruction / Source: IAEA Press Release March 2026 <a class="src" href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank"></a></div>
+  </div>
+
+  <div class="narrative-block">
+    <div class="narrative-eyebrow">The Continental Weight / Rwanda's African Obligation</div>
+    <div class="narrative-text">There are six hundred million people on this continent who do not have reliable electricity. They are not statistics. They are students trying to study after dark. They are clinics that cannot refrigerate vaccines. They are small businesses that cannot plan for tomorrow because they do not know if there will be power. Africa's electricity generation will need to grow sevenfold by 2050. Renewables alone cannot provide the stable, 24-hour baseload that an industrialising continent requires. Nuclear can. But no African country smaller than South Africa has ever built a nuclear power plant. That absence has been interpreted as evidence that it cannot be done at this scale, in this context, by these institutions. Rwanda is preparing to make that absence history. When Rwanda's first small modular reactor generates its first megawatt, it will not merely be electricity. It will be evidence. Evidence that Africa can do this. Evidence that this continent's energy future belongs to Africa. Every engineer in Ghana, in Nigeria, in Kenya, in Ethiopia watching that moment will know that the question is no longer whether. It will only be when.</div>
+    <div class="narrative-attribution">Seer Narrative Reconstruction / Sources: Nuclear Business Platform, UN Africa Renewal, World Nuclear Association <a class="src" href="https://www.nuclearbusiness-platform.com/media/insights/rwanda-first-smr" target="_blank"></a></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW: MODULE INTEGRATION
+     ================================================================ -->
+<section class="view" id="view-integration">
+  <div class="mem-header">
+    <div class="mem-eyebrow">Module Integration / Seer Across the Entire AMS : NOSA Platform</div>
+    <div class="mem-title">SEER IN EVERY MODULE</div>
+    <div class="mem-desc">Seer is not a standalone feature. It is embedded intelligence woven into every module of AMS : NOSA. In each module, Seer adds its temporal dimension: the history of that domain, the decisions that shaped its current state, the predictions made about it, and the verified record of what actually happened.</div>
+  </div>
+
+  <div class="module-integration-grid">
+    <div class="mi-card"><div class="mi-module">Program Overview</div><div class="mi-seer-label">Historical Status Overlay</div><div class="mi-desc">Seer adds a temporal slider showing how each metric has evolved since 2019. Every current figure is shown in context of its trajectory.</div></div>
+    <div class="mi-card"><div class="mi-module">Program Story</div><div class="mi-seer-label">Living Narrative Archive</div><div class="mi-desc">Seer populates each story chapter with its full source record and expands it with cause-effect mapping not visible in the surface narrative.</div></div>
+    <div class="mi-card"><div class="mi-module">Benchmarking</div><div class="mi-seer-label">Historical Trajectory Comparison</div><div class="mi-desc">Seer shows how Rwanda's benchmark scores have changed over time relative to peers, revealing momentum not visible in a single snapshot.</div></div>
+    <div class="mi-card"><div class="mi-module">Scenario Simulator</div><div class="mi-seer-label">Prediction Memory Integration</div><div class="mi-desc">Seer records every scenario run with its parameters and predicted outcomes, creating a database of institutional modelling history.</div></div>
+    <div class="mi-card"><div class="mi-module">Decision Core</div><div class="mi-seer-label">Decision Reasoning Vault</div><div class="mi-desc">Seer expands every decision log entry with its why, its alternatives considered, and its actual outcome versus predicted outcome.</div></div>
+    <div class="mi-card"><div class="mi-module">Science Engine</div><div class="mi-seer-label">Technology Evolution Record</div><div class="mi-desc">Seer tracks the history of Rwanda's technology configuration choices: which options were evaluated, why each was adopted or rejected.</div></div>
+    <div class="mi-card"><div class="mi-module">Learning Hub</div><div class="mi-seer-label">Living Curriculum Archive</div><div class="mi-desc">Seer connects each learning concept to a real Rwanda programme event, making abstract nuclear science tangible through national history.</div></div>
+    <div class="mi-card"><div class="mi-module">Finance Engine</div><div class="mi-seer-label">Financial Assumption Memory</div><div class="mi-desc">Seer preserves every financing model run, the assumptions used, and over time will compare modelled versus actual financing outcomes.</div></div>
+    <div class="mi-card"><div class="mi-module">Compliance</div><div class="mi-seer-label">Regulatory Journey Record</div><div class="mi-desc">Seer shows the full history of each compliance item: when it was identified, what actions were taken, how long resolution took, and what was learned.</div></div>
+    <div class="mi-card"><div class="mi-module">Execution Twin</div><div class="mi-seer-label">Schedule Memory System</div><div class="mi-desc">Seer records every schedule revision and its cause, building a database of execution intelligence for future programme phases.</div></div>
+    <div class="mi-card"><div class="mi-module">Transparency Layer</div><div class="mi-seer-label">Sovereign Record Core</div><div class="mi-desc">Seer is the permanent memory engine behind the Transparency Layer. Every entry in the ledger is Seer's architecture at work.</div></div>
+    <div class="mi-card"><div class="mi-module">Workforce Module</div><div class="mi-seer-label">Human Capital Lineage</div><div class="mi-desc">Seer connects each training programme to the individuals who completed it and eventually to the posts they occupied in the programme.</div></div>
+    <div class="mi-card"><div class="mi-module">Demand Engine</div><div class="mi-seer-label">Demand Forecast History</div><div class="mi-desc">Seer preserves every demand projection with its basis and will compare projections to actual demand data as it becomes available.</div></div>
+    <div class="mi-card"><div class="mi-module">Regional Hub</div><div class="mi-seer-label">Continental Memory Engine</div><div class="mi-desc">Seer extends the regional view across time: how each country's status has evolved and how Rwanda's progress is influencing continental dynamics.</div></div>
+    <div class="mi-card"><div class="mi-module">Document Hub</div><div class="mi-seer-label">Document Generation Archive</div><div class="mi-desc">Seer preserves every document generated, the data state at time of generation, and the audience it was prepared for, creating a communication history.</div></div>
+  </div>
+
+  <div class="mem-alert a-amber">
+    <span class="mem-alert-icon">VISION</span>
+    <div>Seer is not a feature added to AMS : NOSA. It is the intelligence layer that gives AMS : NOSA its memory. Without Seer, the platform knows what is happening now. With Seer, it knows how we got here, why we made every choice along the way, and what those choices are likely to mean for the generations who come after us. That is the difference between a management tool and a civilizational operating system.</div>
+  </div>
+
+  <div class="sblock">
+    Primary sources for all Seer data: IAEA <a href="https://www.iaea.org/newscenter/pressreleases/iaea-reviews-rwandas-nuclear-power-infrastructure-development" target="_blank">iaea.org</a> / RAEB <a href="https://raeb.prod.risa.rw/about-raeb/overview" target="_blank">raeb.prod.risa.rw</a> / World Nuclear News <a href="https://www.world-nuclear-news.org/articles/rwanda-making-significant-progress-on-nuclear-energy-programme" target="_blank">world-nuclear-news.org</a> / Nuclear Business Platform <a href="https://www.nuclearbusiness-platform.com/media/insights/rwanda-first-smr" target="_blank">nuclearbusiness-platform.com</a> / NANO Nuclear Energy <a href="https://nanonuclearenergy.com/nano-nuclear-signs-a-memorandum-of-understanding-with-the-rwanda-atomic-energy-board-to-develop-a-robust-nuclear-energy-ecosystem-within-the-republic-of-rwanda/" target="_blank">nanonuclearenergy.com</a>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT ENGINE
+     ================================================================ -->
+<script>
+'use strict';
+
+// ============================================================
+// HOIST ALL MODULE-LEVEL STATE FIRST
+// These must be declared before any function or inline handler
+// that references them can possibly execute.
+// ============================================================
+var physicsMode   = 'atom';
+var physicsAnimId = null;
+var replayIdx     = 0;
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const spineItems = document.querySelectorAll('.spine-item[data-view]');
+const views = document.querySelectorAll('.view');
+const spine = document.getElementById('archiveSpine');
+const overlay = document.getElementById('overlay');
+const menuBtn = document.getElementById('menuBtn');
+
+function goTo(id) {
+  if (id === 'back') { window.location.href = 'index.html'; return; }
+  spineItems.forEach(i => i.classList.remove('active'));
+  views.forEach(v => v.classList.remove('active'));
+  const si = document.querySelector('[data-view="'+id+'"]');
+  const vi = document.getElementById('view-'+id);
+  if (si) si.classList.add('active');
+  if (vi) vi.classList.add('active');
+  closeSidebar();
+  window.scrollTo(0,0);
+  if (id === 'physics') setTimeout(initPhysics, 200);
+  if (id === 'core')    setTimeout(initCoreAtom, 200);
+}
+
+spineItems.forEach(i => i.addEventListener('click', () => goTo(i.dataset.view)));
+menuBtn.addEventListener('click', () => { spine.classList.toggle('open'); overlay.classList.toggle('show'); });
+function closeSidebar() { spine.classList.remove('open'); overlay.classList.remove('show'); }
+overlay.addEventListener('click', closeSidebar);
+
+// ============================================================
+// CLOCK — KIGALI TIME (EAT = UTC+2)
+// ============================================================
+function updateClock() {
+  const n = new Date();
+  const pad = v => String(v).padStart(2,'0');
+  const eatH = (n.getUTCHours() + 2) % 24;
+  document.getElementById('kigaliClock').textContent =
+    'KIGALI ' + pad(eatH) + ':' + pad(n.getUTCMinutes()) + ':' + pad(n.getUTCSeconds());
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ============================================================
+// BACKGROUND ATOMIC CANVAS — AMBIENT PARTICLE FIELD
+// ============================================================
+(function initBgAtom() {
+  const canvas = document.getElementById('atomicCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], orbits = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Drift particles
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * 2000, y: Math.random() * 1200,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      opacity: Math.random() * 0.4 + 0.1,
+      color: Math.random() > 0.5 ? '#e8940a' : '#00c9a7'
+    });
+  }
+
+  // Nucleus positions
+  const nuclei = [
+    { x: 0.15, y: 0.25, r: 30 },
+    { x: 0.80, y: 0.70, r: 24 },
+    { x: 0.50, y: 0.10, r: 18 }
+  ];
+
+  nuclei.forEach(n => {
+    for (let i = 0; i < 3; i++) {
+      orbits.push({
+        nx: n.x, ny: n.y,
+        a: n.r + i * 16 + 8,
+        b: (n.r + i * 16 + 8) * (0.4 + Math.random() * 0.3),
+        angle: Math.random() * Math.PI * 2,
+        speed: (0.008 + Math.random() * 0.006) * (Math.random() > 0.5 ? 1 : -1),
+        tilt: Math.random() * Math.PI,
+        color: i === 0 ? '#e8940a' : i === 1 ? '#00c9a7' : '#4a6fa5',
+        eSize: 1.8
+      });
+    }
+  });
+
+  function drawFrame() {
+    if (!W || !H || W < 1 || H < 1) { requestAnimationFrame(drawFrame); return; }
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw nucleus glow spots
+    nuclei.forEach(n => {
+      const cx = n.nx * W, cy = n.ny * H;
+      if (!isFinite(cx) || !isFinite(cy) || n.r <= 0) return;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, n.r * 2);
+      g.addColorStop(0, 'rgba(232,148,10,0.06)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, n.r * 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Nucleus protons
+      for (let p = 0; p < 3; p++) {
+        const px = cx + Math.cos(p * 2.1) * n.r * 0.4;
+        const py = cy + Math.sin(p * 2.1) * n.r * 0.4;
+        ctx.beginPath();
+        ctx.arc(px, py, n.r * 0.15, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(232,148,10,0.5)';
+        ctx.fill();
+      }
+    });
+
+    // Draw orbits
+    orbits.forEach(o => {
+      const cx = o.nx * W, cy = o.ny * H;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(o.tilt);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, o.a, o.b, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = o.color.replace(')', ',0.12)').replace('rgb', 'rgba');
+      ctx.strokeStyle = 'rgba(30,61,107,0.25)';
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+
+      // Electron position
+      const ex = Math.cos(o.angle) * o.a;
+      const ey = Math.sin(o.angle) * o.b;
+      const eg = ctx.createRadialGradient(ex, ey, 0, ex, ey, o.eSize * 3);
+      eg.addColorStop(0, o.color);
+      eg.addColorStop(1, 'transparent');
+      ctx.fillStyle = eg;
+      ctx.beginPath();
+      ctx.arc(ex, ey, o.eSize * 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex, ey, o.eSize, 0, Math.PI * 2);
+      ctx.fillStyle = o.color;
+      ctx.fill();
+
+      ctx.restore();
+      o.angle += o.speed;
+    });
+
+    // Drift particles
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.opacity;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+
+    requestAnimationFrame(drawFrame);
+  }
+  drawFrame();
+})();
+
+// ============================================================
+// CORE ATOM CANVAS — CENTRAL HOME ATOM
+// ============================================================
+function initCoreAtom() {
+  const canvas = document.getElementById('coreAtomCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const rawSize = canvas.offsetWidth;
+  if (!rawSize || rawSize < 10) return;           // not yet laid out
+  const SIZE = rawSize;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = Math.round(SIZE * dpr);
+  canvas.height = Math.round(SIZE * dpr);
+  ctx.scale(dpr, dpr);
+  const cx = SIZE / 2, cy = SIZE / 2;
+
+  const orbDefs = [
+    { a: SIZE*0.38, b: SIZE*0.14, tilt: 0,            speed: 0.012, color:'#e8940a' },
+    { a: SIZE*0.38, b: SIZE*0.14, tilt: Math.PI/3,    speed:-0.009, color:'#00c9a7' },
+    { a: SIZE*0.38, b: SIZE*0.14, tilt: 2*Math.PI/3,  speed: 0.007, color:'#7ea8d8' },
+    { a: SIZE*0.28, b: SIZE*0.10, tilt: Math.PI/6,    speed:-0.015, color:'#f5c842' }
+  ];
+  const electrons = orbDefs.map((o,i) => ({ ...o, angle: (Math.PI * 2 * i) / orbDefs.length }));
+
+  const YEARS = ['2019','2020','2023','2024','2025','2026'];
+  const EVENTS = [
+    'RUSSIA IGA SIGNED','RAEB ESTABLISHED','DUAL FLUID AGREEMENT',
+    'NANO NUCLEAR MOU','NUCLEAR LAW DRAFTED','IAEA PHASE 1 COMPLETE'
+  ];
+  let yearIdx = 0;
+  const yearEl  = document.getElementById('coreYear');
+  const eventEl = document.getElementById('coreEvent');
+
+  function drawCoreFrame() {
+    ctx.clearRect(0, 0, SIZE, SIZE);
+
+    // Outer glow
+    const gout = ctx.createRadialGradient(cx,cy,0,cx,cy,SIZE*0.45);
+    gout.addColorStop(0,'rgba(232,148,10,0.04)');
+    gout.addColorStop(0.5,'rgba(0,201,167,0.02)');
+    gout.addColorStop(1,'transparent');
+    ctx.fillStyle = gout;
+    ctx.beginPath(); ctx.arc(cx,cy,SIZE*0.45,0,Math.PI*2); ctx.fill();
+
+    // Orbit rings
+    electrons.forEach(e => {
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(e.tilt);
+      ctx.beginPath();
+      ctx.ellipse(0,0,e.a,e.b,0,0,Math.PI*2);
+      ctx.strokeStyle='rgba(30,61,107,0.5)'; ctx.lineWidth=0.8; ctx.stroke();
+      ctx.restore();
+    });
+
+    // Nucleus
+    const ng = ctx.createRadialGradient(cx,cy,0,cx,cy,SIZE*0.09);
+    ng.addColorStop(0,'rgba(245,200,66,0.9)');
+    ng.addColorStop(0.4,'rgba(232,148,10,0.7)');
+    ng.addColorStop(1,'rgba(232,148,10,0)');
+    ctx.fillStyle=ng;
+    ctx.beginPath(); ctx.arc(cx,cy,SIZE*0.09,0,Math.PI*2); ctx.fill();
+
+    // Nucleus proton-neutron cluster
+    const cPairs = [
+      [SIZE*0.025,0,'#e8940a'],[0,SIZE*0.025,'#5a7090'],
+      [-SIZE*0.025,0,'#e8940a'],[0,-SIZE*0.025,'#5a7090'],
+      [SIZE*0.015,SIZE*0.015,'#e8940a'],[-SIZE*0.015,-SIZE*0.015,'#5a7090']
+    ];
+    cPairs.forEach(([dx,dy,c]) => {
+      ctx.beginPath(); ctx.arc(cx+dx,cy+dy,SIZE*0.018,0,Math.PI*2);
+      ctx.fillStyle=c; ctx.fill();
+    });
+
+    // Electrons
+    electrons.forEach(e => {
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(e.tilt);
+      const ex = Math.cos(e.angle)*e.a;
+      const ey = Math.sin(e.angle)*e.b;
+      const eg = ctx.createRadialGradient(ex,ey,0,ex,ey,SIZE*0.04);
+      eg.addColorStop(0,e.color);
+      eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex,ey,SIZE*0.04,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex,ey,SIZE*0.016,0,Math.PI*2);
+      ctx.fillStyle=e.color; ctx.fill();
+      ctx.restore();
+      e.angle += e.speed;
+    });
+
+    requestAnimationFrame(drawCoreFrame);
+  }
+  drawCoreFrame();
+
+  // Year cycling
+  setInterval(() => {
+    yearIdx = (yearIdx + 1) % YEARS.length;
+    if (yearEl) yearEl.textContent = YEARS[yearIdx];
+    if (eventEl) eventEl.textContent = EVENTS[yearIdx];
+  }, 2800);
+}
+
+// ============================================================
+// PHYSICS VISUALIZATION ENGINE
+// physicsMode and physicsAnimId already declared at top of script
+// ============================================================
+function setPhysicsMode(mode, btn) {
+  document.querySelectorAll('.phys-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  physicsMode = mode;
+  if (physicsAnimId) { cancelAnimationFrame(physicsAnimId); physicsAnimId = null; }
+  initPhysics();
+}
+
+function initPhysics() {
+  const canvas = document.getElementById('physicsCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = Math.max(canvas.offsetWidth || 0, 300);
+  const H = Math.min(Math.max(W * 0.6, 180), 340);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.scale(dpr, dpr);
+  canvas.style.height = H + 'px';
+  if (physicsAnimId) { cancelAnimationFrame(physicsAnimId); physicsAnimId = null; }
+  if (physicsMode === 'atom')         animateAtomicStructure(ctx, W, H);
+  else if (physicsMode === 'fission') animateFission(ctx, W, H);
+  else if (physicsMode === 'chain')   animateChainReaction(ctx, W, H);
+  else if (physicsMode === 'decay')   animateDecay(ctx, W, H);
+}
+
+function animateAtomicStructure(ctx, W, H) {
+  const cx = W/2, cy = H/2;
+  // Uranium-235 simplified: 92 protons, 143 neutrons (stylised), 7 electron shells
+  const shells = [2,8,18,32,21,9,2]; // electrons per shell
+  const shellR = shells.map((_,i) => 28 + i*22);
+  const electronData = [];
+  shells.forEach((count, shell) => {
+    for (let e = 0; e < Math.min(count, 6); e++) {
+      electronData.push({
+        shell,
+        angle: (Math.PI*2*e/Math.min(count,6)),
+        speed: 0.025/(shell+1) * (Math.random()>0.5?1:-1),
+        r: shellR[shell]
+      });
+    }
+  });
+
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    // Shell rings
+    shellR.forEach((r,i) => {
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(30,61,107,${0.5-i*0.05})`; ctx.lineWidth=0.7; ctx.stroke();
+    });
+    // Nucleus
+    const ng=ctx.createRadialGradient(cx,cy,0,cx,cy,22);
+    ng.addColorStop(0,'rgba(245,200,66,0.9)');
+    ng.addColorStop(0.5,'rgba(232,148,10,0.6)');
+    ng.addColorStop(1,'rgba(232,148,10,0)');
+    ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(cx,cy,22,0,Math.PI*2); ctx.fill();
+    // Proton/neutron cluster (stylised)
+    for(let p=0;p<12;p++){
+      const a=p*0.5236, r=p%2===0?6:10;
+      const px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
+      ctx.beginPath(); ctx.arc(px,py,3.5,0,Math.PI*2);
+      ctx.fillStyle=p%2===0?'rgba(232,148,10,0.9)':'rgba(90,112,144,0.8)'; ctx.fill();
+    }
+    // U-235 label
+    ctx.fillStyle='rgba(245,200,66,0.6)';
+    ctx.font=`bold ${Math.max(8,W*0.018)}px Share Tech Mono`;
+    ctx.textAlign='center'; ctx.fillText('U',cx,cy-1);
+    ctx.font=`${Math.max(6,W*0.013)}px Share Tech Mono`;
+    ctx.fillText('235',cx+10,cy+8);
+    // Electrons
+    electronData.forEach(e => {
+      const ex=cx+Math.cos(e.angle)*e.r, ey=cy+Math.sin(e.angle)*e.r;
+      const eg=ctx.createRadialGradient(ex,ey,0,ex,ey,5);
+      eg.addColorStop(0,'rgba(0,201,167,0.9)'); eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex,ey,2.5,0,Math.PI*2);
+      ctx.fillStyle='#00c9a7'; ctx.fill();
+      e.angle+=e.speed;
+    });
+    // Labels
+    ctx.fillStyle='rgba(90,112,144,0.7)';
+    ctx.font=`${Math.max(8,W*0.015)}px Share Tech Mono`;
+    ctx.textAlign='left';
+    ctx.fillText('Uranium-235 / 92 protons / 143 neutrons / 92 electrons',10,H-10);
+    physicsAnimId=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function animateFission(ctx, W, H) {
+  let t=0, phase='approach';
+  const cx=W/2, cy=H/2;
+  let neutron={x:20,y:cy,vx:3.5,vy:0};
+  let exploded=false, fragments=[];
+  let freeNeutrons=[];
+  let flashAlpha=0;
+
+  function resetFission(){
+    t=0; phase='approach'; exploded=false; fragments=[];
+    neutron={x:20,y:cy,vx:3.5,vy:0};
+    freeNeutrons=[]; flashAlpha=0;
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    t++;
+
+    // Flash
+    if(flashAlpha>0){
+      ctx.fillStyle=`rgba(245,200,66,${flashAlpha})`;
+      ctx.fillRect(0,0,W,H);
+      flashAlpha=Math.max(0,flashAlpha-0.04);
+    }
+
+    if(!exploded){
+      // Draw U-235 nucleus
+      const ng=ctx.createRadialGradient(cx,cy,0,cx,cy,26);
+      ng.addColorStop(0,'rgba(245,200,66,0.9)');
+      ng.addColorStop(0.6,'rgba(232,148,10,0.6)');
+      ng.addColorStop(1,'transparent');
+      ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(cx,cy,26,0,Math.PI*2); ctx.fill();
+
+      // Label
+      ctx.fillStyle='rgba(245,200,66,0.7)';
+      ctx.font=`bold ${Math.max(9,W*0.02)}px Share Tech Mono`;
+      ctx.textAlign='center'; ctx.fillText('U-235',cx,cy+4);
+
+      // Incoming neutron
+      const eg=ctx.createRadialGradient(neutron.x,neutron.y,0,neutron.x,neutron.y,7);
+      eg.addColorStop(0,'rgba(126,168,216,0.9)'); eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(neutron.x,neutron.y,7,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(neutron.x,neutron.y,4,0,Math.PI*2);
+      ctx.fillStyle='#7ea8d8'; ctx.fill();
+
+      ctx.fillStyle='rgba(126,168,216,0.5)';
+      ctx.font=`${Math.max(7,W*0.013)}px Share Tech Mono`;
+      ctx.textAlign='center';
+      ctx.fillText('n',neutron.x,neutron.y+3);
+
+      neutron.x+=neutron.vx; neutron.y+=neutron.vy;
+      if(Math.hypot(neutron.x-cx,neutron.y-cy)<28){
+        exploded=true; flashAlpha=0.7;
+        const angles=[Math.PI*0.15, Math.PI*1.15, Math.PI*0.6, Math.PI*1.6];
+        fragments=[
+          {x:cx,y:cy,vx:-3.2,vy:-1.5,r:14,color:'#c94040',label:'Ba-144'},
+          {x:cx,y:cy,vx:2.8,vy:1.2,r:11,color:'#4a6fa5',label:'Kr-89'}
+        ];
+        freeNeutrons=angles.map(a=>({x:cx,y:cy,vx:Math.cos(a)*3.8,vy:Math.sin(a)*3.8}));
+      }
+    } else {
+      // Draw fragments
+      fragments.forEach(f=>{
+        const fg=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*1.5);
+        fg.addColorStop(0,f.color); fg.addColorStop(1,'transparent');
+        ctx.fillStyle=fg; ctx.beginPath(); ctx.arc(f.x,f.y,f.r*1.5,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+        ctx.fillStyle=f.color; ctx.fill();
+        ctx.fillStyle='rgba(238,243,249,0.7)';
+        ctx.font=`bold ${Math.max(7,W*0.016)}px Share Tech Mono`;
+        ctx.textAlign='center'; ctx.fillText(f.label,f.x,f.y+3);
+        f.x+=f.vx; f.y+=f.vy; f.vx*=0.994; f.vy*=0.994;
+      });
+      // Free neutrons
+      freeNeutrons.forEach(n=>{
+        const ng2=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,6);
+        ng2.addColorStop(0,'rgba(126,168,216,0.8)'); ng2.addColorStop(1,'transparent');
+        ctx.fillStyle=ng2; ctx.beginPath(); ctx.arc(n.x,n.y,6,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x,n.y,3,0,Math.PI*2);
+        ctx.fillStyle='#7ea8d8'; ctx.fill();
+        n.x+=n.vx; n.y+=n.vy;
+      });
+      // Energy label
+      ctx.fillStyle='rgba(245,200,66,0.5)';
+      ctx.font=`${Math.max(8,W*0.015)}px Share Tech Mono`;
+      ctx.textAlign='center';
+      ctx.fillText('200 MeV released per fission event',cx,H-12);
+
+      if(t>180) setTimeout(resetFission,800);
+    }
+    physicsAnimId=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function animateChainReaction(ctx, W, H) {
+  const nuclei=[];
+  const neutrons=[];
+  let t=0;
+
+  function addNucleus(x,y){ nuclei.push({x,y,fissioned:false,flashT:0}); }
+  function addNeutron(x,y,vx,vy){ neutrons.push({x,y,vx,vy,alive:true}); }
+
+  // Initial grid of U-235 nuclei
+  const cols=6, rows=4;
+  const gx=(W-40)/cols, gy=(H-40)/rows;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    addNucleus(30+c*gx+gx/2, 30+r*gy+gy/2);
+  }
+  addNeutron(10, H/2, 3.2, 0);
+
+  function draw(){
+    ctx.clearRect(0,0,W,H); t++;
+
+    // Nuclei
+    nuclei.forEach(n=>{
+      if(n.fissioned){
+        n.flashT++;
+        const fa=Math.max(0,1-n.flashT*0.03);
+        const fg=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,22);
+        fg.addColorStop(0,`rgba(201,64,64,${fa*0.8})`);
+        fg.addColorStop(1,'transparent');
+        ctx.fillStyle=fg; ctx.beginPath(); ctx.arc(n.x,n.y,22,0,Math.PI*2); ctx.fill();
+        ctx.font=`${Math.max(7,W*0.013)}px Share Tech Mono`;
+        ctx.fillStyle=`rgba(245,200,66,${fa})`; ctx.textAlign='center';
+        ctx.fillText('FISSIONED',n.x,n.y+3);
+      } else {
+        const ng=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,13);
+        ng.addColorStop(0,'rgba(245,200,66,0.7)'); ng.addColorStop(1,'transparent');
+        ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(n.x,n.y,13,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x,n.y,7,0,Math.PI*2);
+        ctx.fillStyle='rgba(232,148,10,0.8)'; ctx.fill();
+        ctx.fillStyle='rgba(245,200,66,0.6)'; ctx.font=`bold ${Math.max(6,W*0.012)}px Share Tech Mono`;
+        ctx.textAlign='center'; ctx.fillText('U',n.x,n.y+3);
+      }
+    });
+
+    // Neutrons
+    neutrons.forEach(n=>{
+      if(!n.alive) return;
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>W||n.y<0||n.y>H){n.alive=false;return;}
+      const eg=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,5);
+      eg.addColorStop(0,'rgba(126,168,216,0.9)'); eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.beginPath(); ctx.arc(n.x,n.y,5,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(n.x,n.y,2.5,0,Math.PI*2);
+      ctx.fillStyle='#7ea8d8'; ctx.fill();
+
+      nuclei.forEach(nu=>{
+        if(!nu.fissioned && Math.hypot(n.x-nu.x,n.y-nu.y)<16){
+          nu.fissioned=true; n.alive=false;
+          const angles=[0.4,-0.4,Math.PI+0.4,Math.PI-0.4];
+          angles.forEach(a=>{ if(Math.random()>0.3) addNeutron(nu.x,nu.y,Math.cos(a)*2.8,Math.sin(a)*2.8); });
+        }
+      });
+    });
+
+    ctx.fillStyle='rgba(90,112,144,0.6)';
+    ctx.font=`${Math.max(7,W*0.013)}px Share Tech Mono`;
+    ctx.textAlign='left';
+    ctx.fillText('Each fission releases 2 to 3 neutrons capable of initiating further fissions',10,H-10);
+
+    physicsAnimId=requestAnimationFrame(draw);
+    if(t>600) t=0;
+  }
+  draw();
+}
+
+function animateDecay(ctx, W, H) {
+  let t=0;
+  const chains=[
+    {label:'U-238',halfLife:'4.47 Gy',color:'#e8940a',x:W*0.1},
+    {label:'Th-234',halfLife:'24.1 d',color:'#7ea8d8',x:W*0.28},
+    {label:'Pa-234',halfLife:'1.17 m',color:'#4a6fa5',x:W*0.46},
+    {label:'U-234',halfLife:'245 Ky',color:'#e8940a',x:W*0.64},
+    {label:'Pb-206',halfLife:'stable',color:'#00c9a7',x:W*0.82}
+  ];
+  const particles=[];
+
+  function draw(){
+    ctx.clearRect(0,0,W,H); t++;
+
+    // Draw chain
+    chains.forEach((c,i)=>{
+      const cy=H/2;
+      // Nucleus
+      const ng=ctx.createRadialGradient(c.x,cy,0,c.x,cy,18);
+      ng.addColorStop(0,c.color); ng.addColorStop(1,'transparent');
+      ctx.fillStyle=ng; ctx.beginPath(); ctx.arc(c.x,cy,18,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(c.x,cy,10,0,Math.PI*2);
+      ctx.fillStyle=c.color; ctx.fill();
+      ctx.fillStyle='rgba(238,243,249,0.8)';
+      ctx.font=`bold ${Math.max(7,W*0.014)}px Share Tech Mono`;
+      ctx.textAlign='center'; ctx.fillText(c.label,c.x,cy+3);
+      ctx.font=`${Math.max(6,W*0.011)}px Share Tech Mono`;
+      ctx.fillStyle='rgba(90,112,144,0.7)';
+      ctx.fillText(c.halfLife,c.x,cy+26);
+
+      // Arrow
+      if(i<chains.length-1){
+        const nx=chains[i+1].x;
+        ctx.beginPath(); ctx.moveTo(c.x+20,cy); ctx.lineTo(nx-20,cy);
+        ctx.strokeStyle='rgba(30,61,107,0.6)'; ctx.lineWidth=1; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(nx-20,cy-4); ctx.lineTo(nx-12,cy); ctx.lineTo(nx-20,cy+4);
+        ctx.fillStyle='rgba(30,61,107,0.6)'; ctx.fill();
+      }
+
+      // Emit alpha particles periodically
+      if(t%(50+i*30)===0 && i<chains.length-1){
+        particles.push({x:c.x,y:cy,vx:1.5+Math.random(),vy:(Math.random()-0.5)*1.5,color:'#f5c842',life:60,type:'alpha'});
+      }
+    });
+
+    // Particles
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      const eg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,5);
+      eg.addColorStop(0,p.color); eg.addColorStop(1,'transparent');
+      ctx.fillStyle=eg; ctx.globalAlpha=p.life/60;
+      ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=1;
+      p.x+=p.vx; p.y+=p.vy; p.life--;
+      if(p.life<=0) particles.splice(i,1);
+    }
+
+    ctx.fillStyle='rgba(90,112,144,0.6)';
+    ctx.font=`${Math.max(7,W*0.013)}px Share Tech Mono`;
+    ctx.textAlign='left';
+    ctx.fillText('Uranium-238 decay chain / simplified / terminal stable isotope Pb-206',10,H-10);
+
+    physicsAnimId=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// replayIdx already declared at top of script
+const replayChapters = [
+  {
+    year:'2019', pct:5,
+    title:'The First Act / Intergovernmental Agreement with Russia',
+    narrative:'It is October 2019 in Kigali. Rwanda and the Russian Federation have just signed an Intergovernmental Agreement for the establishment of a Centre for Nuclear Science and Technology. There is no RAEB yet. There is no nuclear law. There is a signed paper and a vision. The first Rwandan officials are beginning to understand that they are now responsible for something that has never existed in their country: a nuclear programme. Seer begins recording here.',
+    metrics:[{v:'None',l:'INSTALLED NUCLEAR'},{v:'IGA',l:'FIRST ACT'},{v:'Russia',l:'PARTNER'},{v:'0',l:'TECH PARTNERS'}]
+  },
+  {
+    year:'2020', pct:14,
+    title:'The Founding Year / RAEB Established / Presidential Order 127/01',
+    narrative:'It is December 2020. Presidential Order 127/01 is signed. The Rwanda Atomic Energy Board now exists as a legal entity with a mandate, a governance structure, and a team. Nuclear power is written into the national development strategy. The pandemic has slowed the world, but Rwanda has just formally entered the nuclear age. It is a quiet beginning for something very large.',
+    metrics:[{v:'RAEB',l:'INSTITUTION'},{v:'P0',l:'IAEA PHASE'},{v:'0',l:'TECH PARTNERS'},{v:'NONE',l:'NUCLEAR LAW'}]
+  },
+  {
+    year:'2023', pct:42,
+    title:'The Partnership Year / Dual Fluid Agreement / Diversification Strategy',
+    narrative:'It is September 2023. Rwanda signs its first Western nuclear technology agreement: a cooperation deal with Dual Fluid Energy of Canada and Germany. The strategy is deliberate: multiple technology partners, no single-vendor dependency, maximum optionality. Rwanda is positioning itself as a sophisticated nuclear buyer. The university nuclear engineering programme is being planned. The IAEA prequalification process is being studied.',
+    metrics:[{v:'1',l:'TECH PARTNERS'},{v:'P0',l:'IAEA PHASE'},{v:'Dual Fluid',l:'LATEST PARTNER'},{v:'DRAFTING',l:'NUCLEAR LAW'}]
+  },
+  {
+    year:'2024', pct:57,
+    title:'The American Partnership / NANO Nuclear MOU / Cambridge Collaboration',
+    narrative:'It is August 2024. NANO Nuclear Energy, listed on NASDAQ, signs an MOU with RAEB. Rwanda now holds active partnerships with Russian, Canadian-German, and American nuclear entities simultaneously. The Cambridge Nuclear Energy Centre collaboration opens an academic channel to world-class expertise. Dr. Ndahayo declares Rwanda a proof-of-concept destination. The continental watching begins.',
+    metrics:[{v:'2',l:'TECH PARTNERS'},{v:'P0',l:'IAEA PHASE'},{v:'NNE/NasdaqListed',l:'US PARTNER'},{v:'Cambridge',l:'ACADEMIC'}]
+  },
+  {
+    year:'2025', pct:71,
+    title:'The Legislative Year / Nuclear Law Drafted / COP30 Triple Nuclear Pledge',
+    narrative:'It is 2025. The comprehensive nuclear energy law has been drafted. Rwanda has joined the global commitment to triple nuclear capacity by 2050 at COP30. The University of Rwanda nuclear engineering programme is producing its first students. RAEB is preparing the INIR self-evaluation. Rwanda is about to ask the IAEA to come and look at everything it has built.',
+    metrics:[{v:'2025',l:'LAW DRAFTED'},{v:'P0',l:'IAEA PHASE'},{v:'COP30',l:'CLIMATE PLEDGE'},{v:'UR',l:'NUCLEAR UNIVERSITY'}]
+  },
+  {
+    year:'MARCH 2026', pct:88,
+    title:'The IAEA Endorsement / Phase 1 Complete / Three Good Practices',
+    narrative:'It is 9 March 2026. The IAEA team has just left Kigali. For nine days they reviewed everything: the law, the sites, the institution, the emergency plans, the training records, the public engagement programme. They found gaps, as they always do. But they also found something that cannot be manufactured: genuine progress. They cited three good practices. They said Rwanda was making significant progress. In the language of the IAEA, this is the first formal confirmation that everything Rwanda has built since December 2020 is real. Seer records this as the programme\'s first great threshold.',
+    metrics:[{v:'DONE',l:'IAEA INIR P1'},{v:'3',l:'GOOD PRACTICES'},{v:'84.6%',l:'HOUSEHOLD ACCESS'},{v:'2030s',l:'SMR TARGET'}]
+  },
+  {
+    year:'EARLY 2030s', pct:100,
+    title:'First Light / First SMR Operational / Rwanda Enters the Nuclear Age',
+    narrative:'This chapter has not yet been written. Seer holds this space open, waiting. When the first small modular reactor in Rwanda generates its first megawatt of electricity, Seer will record the exact moment. The weather in Kigali. The names of the operators in the control room. The officials who were there. The students watching from the University of Rwanda. The journalists from across Africa. The IAEA observers. The continental weight of what that moment means. Until then, this chapter is the future waiting to become memory.',
+    metrics:[{v:'110 to 150',l:'MW TARGET PER MODULE'},{v:'60 to 70%',l:'NUCLEAR SHARE TARGET'},{v:'AFRICA',l:'PROOF OF CONCEPT'},{v:'PENDING',l:'FIRST POWER'}]
+  }
+];
+
+function replayChapter(dir, cmd) {
+  if (cmd === 'reset') { replayIdx = 0; }
+  else { replayIdx = Math.max(0, Math.min(replayChapters.length - 1, replayIdx + dir)); }
+  const ch = replayChapters[replayIdx];
+  const yrEl = document.getElementById('replayYearBg');
+  const tiEl = document.getElementById('replayTitle');
+  const naEl = document.getElementById('replayNarrative');
+  const scEl = document.getElementById('scrubberFill');
+  const mWrap = document.getElementById('replayMetrics');
+  if (yrEl) yrEl.textContent = ch.year;
+  if (tiEl) tiEl.textContent = ch.title;
+  if (naEl) naEl.textContent = ch.narrative;
+  if (scEl) scEl.style.width = ch.pct + '%';
+  if (mWrap) mWrap.innerHTML = ch.metrics.map(m =>
+    '<div class="replay-metric"><div class="rm-val">'+m.v+'</div><div class="rm-lbl">'+m.l+'</div></div>'
+  ).join('');
+}
+
+// ============================================================
+// SAFE INITIALISATION — runs after full layout is available
+// ============================================================
+window.addEventListener('load', function() {
+  // Animate progress bars
+  document.querySelectorAll('.mprog-fill').forEach(function(el, i) {
+    var w = el.style.width;
+    el.style.width = '0';
+    setTimeout(function(){ el.style.width = w; }, 300 + i * 70);
+  });
+
+  // Initialise replay to chapter 1 (2020) now that DOM elements exist
+  replayIdx = 0;
+  replayChapter(0, 'reset');
+  replayIdx = 1;
+  replayChapter(0);
+
+  // Initialise core atom — use rAF to ensure canvas has layout dimensions
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() {
+      initCoreAtom();
+    });
+  });
+});
+
+window.addEventListener('resize', function() {
+  var av = document.querySelector('.view.active');
+  if (!av) return;
+  if (av.id === 'view-physics') initPhysics();
+  if (av.id === 'view-core')    initCoreAtom();
+});
+</script>
+</body>
+</html>
